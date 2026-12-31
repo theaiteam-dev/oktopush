@@ -1,6 +1,6 @@
 {
   "name": "@theaiteam/oktopush",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A review of your branch on your own machine, before you push. With codex or Claude. From the makers of OKtoMerge.",
   "license": "MIT",
   "author": "The AI Team",

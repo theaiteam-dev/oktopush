@@ -77,7 +77,7 @@ function repository(...answers: unknown[]) {
   answers.forEach((a, i) => writeFileSync(join(fake, `answer-${i + 1}.json`), typeof a === "string" ? a : JSON.stringify(a)));
 
   const env: Record<string, string | undefined> = {
-    ...process.env, OKTOPUSH_HARNESS: undefined, OKTOPUSH_MODEL: undefined, OKTOPUSH_EFFORT: undefined, XDG_CONFIG_HOME: join(root, "config"), PATH: `${fake}:${process.env.PATH}`, HOME: root, OPENAI_API_KEY: "test-key", CODEX_API_KEY: "test-key",
+    ...process.env, OKTOPUSH_HARNESS: "codex", OKTOPUSH_MODEL: undefined, OKTOPUSH_EFFORT: undefined, XDG_CONFIG_HOME: join(root, "config"), PATH: `${fake}:${process.env.PATH}`, HOME: root, OPENAI_API_KEY: "test-key", CODEX_API_KEY: "test-key",
     GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_SYSTEM: "/dev/null",
     GIT_AUTHOR_NAME: "t", GIT_AUTHOR_EMAIL: "t@example.invalid", GIT_COMMITTER_NAME: "t", GIT_COMMITTER_EMAIL: "t@example.invalid",
   };
@@ -115,6 +115,13 @@ function repository(...answers: unknown[]) {
     fail: (n: number, text: string) => writeFileSync(join(fake, `fail-${n}`), text),
     state: () => (existsSync(join(state, "state.json")) ? JSON.parse(readFileSync(join(state, "state.json"), "utf8")) : undefined),
   };
+}
+
+/** The same without a chosen harness. The others name codex, so that they do not depend on the default. */
+function undecided(...answers: unknown[]) {
+  const r = repository(...answers);
+  r.env.OKTOPUSH_HARNESS = undefined;
+  return r;
 }
 
 describe("the first run", () => {
@@ -542,7 +549,7 @@ describe("could not run", () => {
   });
 });
 
-/** A PATH with git and nothing else, so that a codex on this machine is not found. */
+/** A PATH with git and nothing else, so that a codex or claude on this machine is not found. */
 function gitOnly(dir: string): string {
   const path = join(dir, "git-only");
   mkdirSync(path);
@@ -667,8 +674,8 @@ describe("the choice of harness, model and effort", () => {
   const shown = (out: string) => out.split("\n").slice(0, 3).map((l) => l.replace(/ +/g, " "));
 
   it("takes the option before the environment, that before what was saved, and that before the default", () => {
-    const r = repository();
-    expect(shown(r.run("use").out)).toEqual(["harness codex (default)", "model gpt-6.2-sol (default)", "effort low (default)"]);
+    const r = undecided();
+    expect(shown(r.run("use").out)).toEqual(["harness claude (default)", "model claude-sonnet-5-6 (default)", "effort medium (default)"]);
     expect(shown(r.run("use", "claude", "--model", "saved-model", "--effort", "low").out)).toEqual(["harness claude (saved)", "model saved-model (saved)", "effort low (saved)"]);
     r.env.OKTOPUSH_EFFORT = "max";
     expect(shown(r.run("use").out)).toEqual(["harness claude (saved)", "model saved-model (saved)", "effort max (OKTOPUSH_EFFORT)"]);
@@ -676,8 +683,18 @@ describe("the choice of harness, model and effort", () => {
     expect(shown(r.run("use").out)).toEqual(["harness codex (OKTOPUSH_HARNESS)", "model gpt-6.2-sol (default)", "effort max (OKTOPUSH_EFFORT)"]);
   });
 
+  it("is by default Claude, and codex only when Claude is not installed", () => {
+    const r = undecided();
+    r.env.PATH = gitOnly(r.fake);
+    expect(shown(r.run("use").out)[0]).toBe("harness claude (default)");
+    symlinkSync(join(r.fake, "codex"), join(r.env.PATH, "codex"));
+    expect(shown(r.run("use").out)).toEqual(["harness codex (default, claude is not installed)", "model gpt-6.2-sol (default)", "effort low (default)"]);
+    symlinkSync(join(r.fake, "claude"), join(r.env.PATH, "claude"));
+    expect(shown(r.run("use").out)[0]).toBe("harness claude (default)");
+  });
+
   it("is what the check runs with, in every run", () => {
-    const r = repository(first(finding()), later([verdict()], [finding()]), later([verdict({ id: "F2" })])).ready();
+    const r = undecided(first(finding()), later([verdict()], [finding()]), later([verdict({ id: "F2" })])).ready();
     r.run("use", "claude", "--model", "saved-model", "--effort", "low");
     expect(r.run().out).toContain("Harness claude: ");
     r.env.OKTOPUSH_MODEL = "env-model";
@@ -691,7 +708,7 @@ describe("the choice of harness, model and effort", () => {
   });
 
   it("never hands a model of one harness to the other when somebody switches", () => {
-    const r = repository(first(), later(), later()).ready();
+    const r = undecided(first(), later(), later()).ready();
     r.run("use", "claude", "--model", "claude-model", "--effort", "max");
     r.run("--harness", "codex");
     expect(r.args(1)).toContain('-m gpt-6.2-sol -c model_reasoning_effort="low"');
@@ -709,17 +726,17 @@ describe("the choice of harness, model and effort", () => {
   });
 
   it("is forgotten with --reset, and needs no repository", () => {
-    const r = repository();
+    const r = undecided();
     const { env } = r;
     const use = (...args: string[]) => spawnSync(process.execPath, [COMMAND, "use", ...args], { cwd: r.fake, env, encoding: "utf8" });
     expect(use("claude").status).toBe(0);
     expect(existsSync(config(r))).toBe(true);
-    expect(shown(use("--reset").stdout)[0]).toBe("harness codex (default)");
+    expect(shown(use("--reset").stdout)[0]).toBe("harness claude (default)");
     expect(existsSync(config(r))).toBe(false);
   });
 
   it("lies under ~/.config without XDG_CONFIG_HOME, and never in the repository", () => {
-    const r = repository();
+    const r = undecided();
     r.env.XDG_CONFIG_HOME = undefined;
     r.run("use", "claude");
     expect(readFileSync(join(r.env.HOME!, ".config", "oktopush", "config.json"), "utf8")).toContain('"harness": "claude"');
@@ -728,7 +745,7 @@ describe("the choice of harness, model and effort", () => {
 
   it("that cannot be read is exit 2 with the path, also when an option would win, and --reset removes it", () => {
     for (const content of ["{", "[]", '{"harness":"gemini"}', '{"harness":7}', '{"gemini":{}}', '{"claude":"opus"}', '{"claude":{"modle":"x"}}', '{"claude":{"model":""}}']) {
-      const r = repository(first()).ready();
+      const r = undecided(first()).ready();
       r.run("use", "codex");
       writeFileSync(config(r), content);
       for (const args of [[], ["--harness", "codex"], ["use"], ["use", "codex"]]) {
@@ -740,13 +757,13 @@ describe("the choice of harness, model and effort", () => {
       expect(r.run("use", "--reset").code).toBe(0);
       expect(r.run().code).toBe(0);
     }
-    const folder = repository(first()).ready();
+    const folder = undecided(first()).ready();
     mkdirSync(config(folder), { recursive: true });
     expect(folder.run().out).toContain(`the saved choice in ${config(folder)} cannot be read`);
   });
 
   it("is exit 2 for a harness that does not exist, and for a command that says two things", () => {
-    const r = repository(first()).ready();
+    const r = undecided(first()).ready();
     expect(r.run("--harness", "toString").out).toContain('--harness: there is no harness "toString", only codex and claude');
     for (const args of [["use", "gemini"], ["use", "claude", "codex"], ["use", "--model", "x"], ["use", "--harness", "claude"], ["use", "claude", "--reset"], ["use", "--reset", "--effort", "low"], ["--reset"], ["--model", ""]]) {
       expect(r.run(...args).code).toBe(2);
@@ -785,12 +802,13 @@ describe("--json", () => {
 
 describe("the package", () => {
   it("takes neither settings nor code from the repository it runs in", () => {
-    const r = repository(first()).ready();
-    r.write(".env", "OKTOPUSH_HARNESS=claude\nOKTOPUSH_MODEL=from-the-branch\nCLAUDE_CONFIG_DIR=/from/the/branch\n");
+    const r = undecided(first()).ready();
+    r.write(".env", "OKTOPUSH_HARNESS=codex\nOKTOPUSH_MODEL=from-the-branch\nCLAUDE_CONFIG_DIR=/from/the/branch\n");
     r.write("bunfig.toml", 'preload = ["./preload.ts"]\n');
     r.write("preload.ts", 'console.log("code of the branch");\n');
     const { status, stdout } = spawnSync(COMMAND, ["--base", "main"], { cwd: r.dir, env: { ...r.env, PATH: `${r.env.PATH}:${dirname(process.execPath)}` }, encoding: "utf8" });
-    expect(stdout).toContain("Harness codex: gpt-6.2-sol, effort low");
+    expect(stdout).toContain("Harness claude: claude-that-answered, effort medium");
+    expect(r.args(1)).toContain("--model claude-sonnet-5-6");
     expect(stdout).not.toContain("code of the branch");
     expect(status).toBe(0);
   });
