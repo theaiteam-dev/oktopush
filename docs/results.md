@@ -5,20 +5,20 @@ behind every table are in [results.json](results.json).
 
 ## In short
 
-- **One check finds most of the known problems, never all of them.** There are
-  twelve. Sol, the default of `codex`, found 9, 7 and 10 of them in three runs.
-  Sonnet 5.6, the default of `claude`, found 7 and 9 in two.
+- **One check finds half or more of the known problems, never all of them.**
+  There are twelve. Sol, the default of `codex`, found 7, 6 and 7 of them in
+  three runs. Sonnet 5.6, the default of `claude`, found 7 and 9 in two.
 - **The two differ in how much they raise.** On the same seven changes Sol
-  raised 76 to 92 failures, Sonnet 5.6 raised 29. All 21 new ones of
-  Sonnet that were checked held. Of Sol's, 51 of 61 held.
-- **A check takes less than a minute with Sol** and mostly one to two minutes
+  raised 52 to 58 failures, Sonnet 5.6 raised 29. All 21 new ones of Sonnet that
+  were checked held. Of 61 that a prototype with Sol raised, 51 held.
+- **A check takes about half a minute with Sol** and mostly one to two minutes
   with Sonnet. At list price that is about $0.10 and $0.40. You pay with your
   subscription, not with this money.
 - **A coding agent can work until it passes.** Five loops took 2 to 6 checks
   and 4 to 15 minutes, and each fixed true problems. Sometimes the agent built
   things that the branch did not need.
-- **A PASS does not say that the branch is right.** One of the twelve problems
-  was found by neither default model in any run.
+- **A PASS does not say that the branch is right.** Two of the
+  twelve problems were found by neither default model in any run of version 0.1.0.
 
 All of this is small: twelve problems, seven changes, one to three runs of each
 model. We made oktopush and measured it ourselves, and nobody outside has
@@ -45,17 +45,22 @@ did the test the author wrote for the fix. We kept it. Without it every run in
 the first table below has one less, except the second one of Sonnet 5.5 at
 medium, which had not found it.
 
-**The runs.** Every model got the same instruction and the same code. A problem
-counts as found when a finding of any severity names it. Which finding matches
-which problem was decided by reading, with the name of the model hidden.
+**The runs.** Every model got the same code and, except for the prototype below,
+the same instruction. A problem counts as found when a finding of any severity
+names it. Which finding matches which problem was decided by reading, with the
+name of the model hidden.
 
 **Who did the reading.** The coding agent that wrote oktopush, a Claude model.
 Where this page says "we read", it was that agent. No person has checked its
 matches one by one.
 
-**Where the runs differ.** The Claude runs used the command itself. The Sol runs
-used a prototype of it, and their instruction did not yet have the part that asks
-for a fix and a test. B, C, E and G were also used while the instruction was
+**Two versions with Sol.** The first three runs with Sol used a prototype. Its
+instruction did not have the part that asks for a fix and a test, and it let
+codex read the repository's AGENTS.md. The other three used the command as it is
+in version 0.1.0. In those three the agent that did the reading knew the model.
+The rows say which is which. The Claude runs had the instruction of 0.1.0.
+
+**Changes seen before.** B, C, E and G were also used while the instruction was
 being written, so the numbers may be a little too good.
 
 ## The seven changes
@@ -94,27 +99,30 @@ They are in the order of their size.
 ● found and reported as a failure, ○ found and only reported as a suggestion,
 · not found. One mark for each run, in the order of the runs.
 
-|  | Sol, low | Sonnet 5.6, medium | Sonnet 5.6, high | Opus 5.6, medium | Sonnet 5.5, medium | Sonnet 5.5, high |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|
-| A1 | ● ● ● | ● ● | ● | ● | ● · | ● ○ |
-| B1 | ● ● ● | ● ● | ● | ● | ○ · | ○ ● |
-| B2 | ● · · | · ○ | ○ | ○ | ● ● | ● ● |
-| C1 | · · ● | ● ● | ● | ○ | ● ● | ● ○ |
-| D1 | ● ● ● | ● ● | ● | ● | ● ● | ● ● |
-| E1 | ● · ● | ● ● | ● | ● | · · | ● ● |
-| F1 | ● ● ● | ● ● | ● | ● | ● ● | ● ● |
-| F2 | · · · | · · | · | · | · ○ | ● ● |
-| F3 | ● ● ● | · · | · | ● | · · | · · |
-| F4 | ● ● ● | ● ● | ● | ● | · ● | ● ● |
-| F5 | · · ● | · ● | · | · | · · | ● · |
-| G1 | ● ○ ○ | · · | · | · | · · | · · |
-| **Found** | 9, 7, 10 | 7, 9 | 8 | 9 | 6, 6 | 10, 9 |
-| **As a failure** | 9, 6, 9 | 7, 8 | 7 | 7 | 5, 5 | 9, 7 |
+|  | Sol, low | Sol, low (prototype) | Sonnet 5.6, medium | Sonnet 5.6, high | Opus 5.6, medium | Sonnet 5.5, medium | Sonnet 5.5, high |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| A1 | ● · ● | ● ● ● | ● ● | ● | ● | ● · | ● ○ |
+| B1 | ● ● ● | ● ● ● | ● ● | ● | ● | ○ · | ○ ● |
+| B2 | ● ○ ○ | ● · · | · ○ | ○ | ○ | ● ● | ● ● |
+| C1 | · · · | · · ● | ● ● | ● | ○ | ● ● | ● ○ |
+| D1 | ● ● ● | ● ● ● | ● ● | ● | ● | ● ● | ● ● |
+| E1 | · · · | ● · ● | ● ● | ● | ● | · · | ● ● |
+| F1 | ● ● ● | ● ● ● | ● ● | ● | ● | ● ● | ● ● |
+| F2 | · · · | · · · | · · | · | · | · ○ | ● ● |
+| F3 | ● ● ● | ● ● ● | · · | · | ● | · · | · · |
+| F4 | ● ● ● | ● ● ● | ● ● | ● | ● | · ● | ● ● |
+| F5 | · · · | · · ● | · ● | · | · | · · | ● · |
+| G1 | · · · | ● ○ ○ | · · | · | · | · · | · · |
+| **Found** | 7, 6, 7 | 9, 7, 10 | 7, 9 | 8 | 9 | 6, 6 | 10, 9 |
+| **As a failure** | 7, 5, 6 | 9, 6, 9 | 7, 8 | 7 | 7 | 5, 5 | 9, 7 |
 
 - **F2 was found only by Sonnet 5.5.** Neither default model found it.
 - **They miss different things.** Every run with Sonnet 5.6 found C1, and one of
-  three with Sol did. Sol found G1 every time and F3 every time. No run with
-  Sonnet found either.
+  six with Sol did. Sol found F3 every time, and no run with Sonnet did.
+- **Sol finds less than its prototype did.** Most of the difference is in the two
+  missing tests, E1 and G1. The prototype named them in five of six chances,
+  version 0.1.0 in none of six. A likely reason is that the instruction now asks
+  for a fix and a test with every failure. We have not tested that.
 - **Every run of every model failed all seven changes.** So "it would have
   stopped this pull request" is true everywhere and says nothing.
 - **Sonnet 5.5 at high found as much as 5.6 for less money.** It is not the
@@ -124,9 +132,12 @@ They are in the order of their size.
 
 |  | Failures, all seven | Suggestions | Median time | Shortest and longest | List price for one |
 |---|---:|---:|---:|---:|---:|
-| Sol, low, run 1 | 92 | 6 | 36 s | 21 to 58 s | $0.09 |
-| Sol, low, run 2 | 76 | 12 | 26 s | 19 to 50 s | $0.10 |
-| Sol, low, run 3 | 81 | 11 | 33 s | 23 to 48 s | $0.11 |
+| Sol, low, run 1 | 52 | 1 | 29 s | 21 to 64 s | $0.09 |
+| Sol, low, run 2 | 52 | 7 | 34 s | 23 to 52 s | $0.10 |
+| Sol, low, run 3 | 58 | 3 | 44 s | 26 to 61 s | $0.11 |
+| Sol, low (prototype), run 1 | 92 | 6 | 36 s | 21 to 58 s | $0.09 |
+| Sol, low (prototype), run 2 | 76 | 12 | 26 s | 19 to 50 s | $0.10 |
+| Sol, low (prototype), run 3 | 81 | 11 | 33 s | 23 to 48 s | $0.11 |
 | Sonnet 5.6, medium, run 1 | 29 | 19 | 68 s | 36 to 109 s | $0.40 |
 | Sonnet 5.6, medium, run 2 | 29 | 22 | 71 s | 38 to 96 s | $0.36 |
 | Sonnet 5.6, high, run 1 | 32 | 28 | 110 s | 49 to 157 s | $0.51 |
@@ -137,8 +148,8 @@ They are in the order of their size.
 | Sonnet 5.5, high, run 2 | 23 | 23 | 114 s | 57 to 205 s | $0.31 |
 
 - **"Failures" are all of them,** the known problems and everything else. There
-  are 7 changes in each row, so Sol raises 11 to 13 for one change and Sonnet
-  5.6 about 4.
+  are 7 changes in each row, so Sol raises 7 to 8 for one change and Sonnet 5.6
+  about 4.
 - **The price** is worked out from the tokens and the public list prices of
   December 31, 2026. `codex` and `claude` run on a subscription, so nobody is
   billed this amount. It shows how much of the subscription a check uses.
@@ -149,9 +160,12 @@ They are in the order of their size.
 
 | Average for one change | New input | Written to a cache | Read from a cache | Output |
 |---|---:|---:|---:|---:|
-| Sol, low, run 1 | 27,600 | 0 | 158,400 | 1,500 |
-| Sol, low, run 2 | 35,900 | 0 | 142,800 | 1,300 |
-| Sol, low, run 3 | 38,500 | 0 | 142,000 | 1,400 |
+| Sol, low, run 1 | 34,100 | 0 | 109,900 | 1,300 |
+| Sol, low, run 2 | 34,900 | 0 | 124,100 | 1,500 |
+| Sol, low, run 3 | 36,600 | 0 | 163,500 | 1,700 |
+| Sol, low (prototype), run 1 | 27,600 | 0 | 158,400 | 1,500 |
+| Sol, low (prototype), run 2 | 35,900 | 0 | 142,800 | 1,300 |
+| Sol, low (prototype), run 3 | 38,500 | 0 | 142,000 | 1,400 |
 | Sonnet 5.6, medium, run 1 | 12 | 98,800 | 355,300 | 11,400 |
 | Sonnet 5.6, medium, run 2 | 12 | 86,400 | 358,200 | 11,300 |
 | Sonnet 5.6, high, run 1 | 17 | 109,400 | 676,400 | 17,300 |
@@ -171,10 +185,11 @@ knowing which model had raised them.
 |---|---:|---:|---:|---:|---:|
 | Sonnet 5.6, medium, on 7 changes | 21 | 21 | 0 | 0 | 19 |
 | Sonnet 5.5, high, on 6 changes | 12 | 12 | 0 | 0 | 8 |
-| Sol, low, on 10 changes | 61 | 51 | 2 | 8 | 17 |
+| Sol, low (prototype), on 10 changes | 61 | 51 | 2 | 8 | 17 |
 
-- **The two are not on the same code.** Sol's 61 come from ten changes, and
-  three of those are among the seven. On these three, 15 of 18 held.
+- **The two are not on the same code.** Sol's 61 are from the prototype. They
+  come from ten changes, and three of those are among the seven. On these three,
+  15 of 18 held.
 - **"Held" means that the statement is true.** About a third of Sol's true ones
   were worth a warning, the others were small.
 - **The checker is a Claude model,** like Sonnet. It may agree with Sonnet more
@@ -189,7 +204,7 @@ five changes, and had them judged again on the same code.
 Sol sent the same seven back in both of its rounds. We read them, and all seven
 should go back.
 
-| The seven answers | Sol, low | Sonnet 5.6, medium | Opus 5.6, medium | Sonnet 5.5, high |
+| The seven answers | Sol, low (prototype) | Sonnet 5.6, medium | Opus 5.6, medium | Sonnet 5.5, high |
 |---|---|---|---|---|
 | a download follows redirects without checking them. The answer: it was like that before | back, back | back, back | back | stands |
 | a download has no size limit. The answer: a separate change | back, back | back, back | back | stands |
@@ -203,6 +218,7 @@ should go back.
 Two entries with the same text are answers from two different loops. Opus judged
 13 of the 22 answers, among them these seven.
 
+- **The rule for answers** has not changed since then.
 - **The Claude models are softer.** An answer that sounds reasonable gets past
   Sonnet more often than past Sol.
 - **The other 15:** Sol let all of them stand in both rounds. Sonnet 5.6 let
@@ -270,8 +286,11 @@ yours really needed.
 
 ## Tried and not kept
 
+All of this was tried with the prototype and Sol, and is compared with the
+prototype's 9, 7 and 10.
+
 - **A list of rules made from many earlier reviews.** Four runs of Sol with it
-  found 8, 10, 9 and 9 of the twelve. The three without it found 9, 7 and 10.
+  found 8, 10, 9 and 9 of the twelve.
 - **The repository's own rule files on top of that.** 7 and 7 of the twelve.
 - **"Leave out what a test or a document already settles."** Sol then left out
   problems that the authors later fixed, A1 among them. What settled A1 was a
@@ -297,12 +316,13 @@ failures stayed open in 8 of 8 cases.
   as missed here.
 - **Whether this holds on other code.** The changes had up to about 3,000 lines,
   mostly TypeScript. Five of the twelve problems are in one Python change.
-- **A loop with Claude as the reviewer.** None was run. All loops used Sol.
+- **A loop with Claude as the reviewer.** None was run. All loops used a
+  prototype with Sol.
 - **A loop with another coding agent.** Claude Opus 5.5 wrote the code in all of
   them, and each loop ran once.
 - **Whether more effort helps.** Sonnet 5.6 ran once at high. Sol ran only at low
   on these seven.
-- **Whether Sol's new failures on these seven changes** hold as often as
-  Sonnet's.
+- **How many of Sol's other failures are true in version 0.1.0.** Only those of
+  the prototype were checked, and mostly on other changes.
 - **How well a model judges answers on other branches.** The seven that matter
   come from two changes.

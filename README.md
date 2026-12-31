@@ -114,7 +114,8 @@ For each of the three, the first that is set counts:
 - **`oktopush use --reset`** removes the saved choice. A saved file that cannot
   be read, or that names an unknown harness, is exit 2 with its path.
 - **A repository cannot choose,** also not with a `.env`. Otherwise a branch
-  could pick its own reviewer.
+  could pick its own reviewer. Its `AGENTS.md` and `CLAUDE.md` are read as files
+  under review and not as instructions.
 - **One branch, one log.** What one harness found the other can judge in a
   later run. If the chosen one cannot run, oktopush says so and stops. It never
   switches by itself.
@@ -158,6 +159,20 @@ settled question is not raised again. Each run's harness, model and tokens
 are in it. Delete the folder to start over, for example to have the other
 harness read the same change. Nothing else deletes it.
 
+## Known limits
+
+- **A new problem far from your last change does not fail.** After the first
+  check, a critical finding or a warning counts only within ten lines of what
+  changed since. Anything else is printed with "does not fail", also a caller in
+  another file that your fix broke. Read these lines.
+- **Some changes are not seen:** files marked `assume-unchanged` or
+  `skip-worktree` in git, and uncommitted changes inside a submodule. Of a file
+  that `.gitattributes` marks as `-diff`, the model gets only the name.
+- **One check at a time for a branch.** There is no lock. Two that end at the
+  same moment can overwrite each other's state.
+- **Filters in your git config run,** as they do on `git add`.
+- **A crash between the two files it writes** can leave a run out of the log.
+
 ## What to expect
 
 Measured on December 30 and 31, 2026, on seven pull requests as they were
@@ -167,21 +182,23 @@ without knowing that. This is what one check of all seven finds:
 
 | | Of the 12 | Reported so that it fails | All failures raised | Time for one | List price for one |
 |---|---:|---:|---:|---:|---:|
-| Sol, low (three times) | 9, 7, 10 | 9, 6, 9 | 92, 76, 81 | 19 to 58 s | about $0.10 |
+| Sol, low (three times) | 7, 6, 7 | 7, 5, 6 | 52, 52, 58 | 21 to 64 s | about $0.10 |
 | Sonnet 5.6, medium (twice) | 7, 9 | 7, 8 | 29, 29 | 36 to 109 s | $0.38 |
 | Sonnet 5.6, high (once) | 8 | 7 | 32 | 49 to 157 s | $0.51 |
 | Opus 5.6, medium (once) | 9 | 7 | 39 | 46 to 148 s | $1.01 |
 
 - **Twelve is a small number,** and a problem that nobody has seen is not in
   it. So a PASS does not mean that the branch is right.
-- **Sonnet raises a third of what Sol raises, and more of it is true.** Another
-  model checked failures that were not among the twelve. Of Sonnet's 21 all
-  held, and 19 were worth a warning. Of Sol's 61, mostly on other pull
-  requests, 51 held and 17 were worth a warning.
+- **Sonnet raises about half of what Sol raises, and more of it is true.**
+  Another model checked failures that were not among the twelve. Of Sonnet's 21
+  all held, and 19 were worth a warning. Of 61 that a prototype with Sol raised,
+  mostly on other pull requests, 51 held and 17 were worth a warning.
 - **Sonnet is softer as the judge of answers.** Of 22 saved answers of a coding
   agent, Sol sent seven back in both of its rounds, rightly. Sonnet 5.6 sent
   back four of them in one round and five in the other.
-- **Two checks of the same code differ** by a few findings.
+- **Two checks of the same code differ** by a few findings. Two of the twelve
+  problems are missing tests: Sol named neither of them in its three runs, Sonnet
+  5.6 only one.
 - **With a coding agent** that worked until PASS, with Sol as the reviewer,
   five pull requests took 2 to 6 checks and 4 to 15 minutes. The agent
   sometimes built more than the branch needed. Read what it added. With Claude
@@ -206,8 +223,8 @@ The last line installs a copy: run it again after a change. `bun install -g`
 with the path of the folder only makes links into the checkout, and the command
 changes with every branch you check out there.
 
-The instructions to the model are in [prompts](prompts). A change to them needs
-a new measurement: the numbers above belong to the ones that are there now.
+The instructions to the model are in [prompts](prompts). The numbers above belong
+to the ones that are there now, so a change to them needs a new measurement.
 [docs/releasing.md](docs/releasing.md) says how a version gets to npm.
 
 ## License

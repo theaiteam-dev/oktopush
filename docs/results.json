@@ -161,6 +161,365 @@
    "reviews": [
     {
      "change": "A",
+     "failures": 5,
+     "suggestions": 0,
+     "seconds": 34,
+     "tokens": {
+      "input": 30229,
+      "cache_write": 0,
+      "cache_read": 135016,
+      "output": 1391
+     },
+     "list_price_usd": 0.0879
+    },
+    {
+     "change": "B",
+     "failures": 4,
+     "suggestions": 0,
+     "seconds": 23,
+     "tokens": {
+      "input": 35319,
+      "cache_write": 0,
+      "cache_read": 113420,
+      "output": 870
+     },
+     "list_price_usd": 0.0907
+    },
+    {
+     "change": "C",
+     "failures": 2,
+     "suggestions": 1,
+     "seconds": 21,
+     "tokens": {
+      "input": 36563,
+      "cache_write": 0,
+      "cache_read": 111315,
+      "output": 669
+     },
+     "list_price_usd": 0.0909
+    },
+    {
+     "change": "D",
+     "failures": 6,
+     "suggestions": 0,
+     "seconds": 29,
+     "tokens": {
+      "input": 32733,
+      "cache_write": 0,
+      "cache_read": 112122,
+      "output": 1188
+     },
+     "list_price_usd": 0.0886
+    },
+    {
+     "change": "E",
+     "failures": 4,
+     "suggestions": 0,
+     "seconds": 23,
+     "tokens": {
+      "input": 25686,
+      "cache_write": 0,
+      "cache_read": 71709,
+      "output": 857
+     },
+     "list_price_usd": 0.0671
+    },
+    {
+     "change": "F",
+     "failures": 21,
+     "suggestions": 0,
+     "seconds": 64,
+     "tokens": {
+      "input": 41030,
+      "cache_write": 0,
+      "cache_read": 128042,
+      "output": 2828
+     },
+     "list_price_usd": 0.1231
+    },
+    {
+     "change": "G",
+     "failures": 10,
+     "suggestions": 0,
+     "seconds": 36,
+     "tokens": {
+      "input": 37344,
+      "cache_write": 0,
+      "cache_read": 97485,
+      "output": 1560
+     },
+     "list_price_usd": 0.1
+    }
+   ],
+   "found": [
+    "A1",
+    "B1",
+    "B2",
+    "D1",
+    "F1",
+    "F3",
+    "F4"
+   ],
+   "found_as_failure": [
+    "A1",
+    "B1",
+    "B2",
+    "D1",
+    "F1",
+    "F3",
+    "F4"
+   ],
+   "failures_raised": 52,
+   "suggestions": 1,
+   "list_price_usd": 0.6483,
+   "version": "0.1.0"
+  },
+  {
+   "harness": "codex",
+   "model": "gpt-6.2-sol",
+   "effort": "low",
+   "run": 2,
+   "reviews": [
+    {
+     "change": "A",
+     "failures": 7,
+     "suggestions": 2,
+     "seconds": 47,
+     "tokens": {
+      "input": 36017,
+      "cache_write": 0,
+      "cache_read": 183261,
+      "output": 1990
+     },
+     "list_price_usd": 0.1103
+    },
+    {
+     "change": "B",
+     "failures": 4,
+     "suggestions": 2,
+     "seconds": 28,
+     "tokens": {
+      "input": 37435,
+      "cache_write": 0,
+      "cache_read": 116504,
+      "output": 1111
+     },
+     "list_price_usd": 0.0976
+    },
+    {
+     "change": "C",
+     "failures": 3,
+     "suggestions": 1,
+     "seconds": 26,
+     "tokens": {
+      "input": 44165,
+      "cache_write": 0,
+      "cache_read": 165727,
+      "output": 950
+     },
+     "list_price_usd": 0.1144
+    },
+    {
+     "change": "D",
+     "failures": 5,
+     "suggestions": 0,
+     "seconds": 23,
+     "tokens": {
+      "input": 24213,
+      "cache_write": 0,
+      "cache_read": 66430,
+      "output": 857
+     },
+     "list_price_usd": 0.0636
+    },
+    {
+     "change": "E",
+     "failures": 6,
+     "suggestions": 0,
+     "seconds": 34,
+     "tokens": {
+      "input": 26031,
+      "cache_write": 0,
+      "cache_read": 101804,
+      "output": 1244
+     },
+     "list_price_usd": 0.0747
+    },
+    {
+     "change": "F",
+     "failures": 16,
+     "suggestions": 2,
+     "seconds": 52,
+     "tokens": {
+      "input": 34508,
+      "cache_write": 0,
+      "cache_read": 86171,
+      "output": 2372
+     },
+     "list_price_usd": 0.1014
+    },
+    {
+     "change": "G",
+     "failures": 11,
+     "suggestions": 0,
+     "seconds": 46,
+     "tokens": {
+      "input": 41734,
+      "cache_write": 0,
+      "cache_read": 148980,
+      "output": 1950
+     },
+     "list_price_usd": 0.1179
+    }
+   ],
+   "found": [
+    "B1",
+    "B2",
+    "D1",
+    "F1",
+    "F3",
+    "F4"
+   ],
+   "found_as_failure": [
+    "B1",
+    "D1",
+    "F1",
+    "F3",
+    "F4"
+   ],
+   "failures_raised": 52,
+   "suggestions": 7,
+   "list_price_usd": 0.6799,
+   "version": "0.1.0"
+  },
+  {
+   "harness": "codex",
+   "model": "gpt-6.2-sol",
+   "effort": "low",
+   "run": 3,
+   "reviews": [
+    {
+     "change": "A",
+     "failures": 7,
+     "suggestions": 1,
+     "seconds": 46,
+     "tokens": {
+      "input": 33531,
+      "cache_write": 0,
+      "cache_read": 182560,
+      "output": 1886
+     },
+     "list_price_usd": 0.1042
+    },
+    {
+     "change": "B",
+     "failures": 4,
+     "suggestions": 1,
+     "seconds": 27,
+     "tokens": {
+      "input": 31323,
+      "cache_write": 0,
+      "cache_read": 109937,
+      "output": 1095
+     },
+     "list_price_usd": 0.0846
+    },
+    {
+     "change": "C",
+     "failures": 4,
+     "suggestions": 0,
+     "seconds": 44,
+     "tokens": {
+      "input": 52115,
+      "cache_write": 0,
+      "cache_read": 302326,
+      "output": 1648
+     },
+     "list_price_usd": 0.1509
+    },
+    {
+     "change": "D",
+     "failures": 5,
+     "suggestions": 0,
+     "seconds": 26,
+     "tokens": {
+      "input": 16118,
+      "cache_write": 0,
+      "cache_read": 114330,
+      "output": 972
+     },
+     "list_price_usd": 0.0534
+    },
+    {
+     "change": "E",
+     "failures": 5,
+     "suggestions": 0,
+     "seconds": 31,
+     "tokens": {
+      "input": 28423,
+      "cache_write": 0,
+      "cache_read": 132483,
+      "output": 1257
+     },
+     "list_price_usd": 0.0827
+    },
+    {
+     "change": "F",
+     "failures": 21,
+     "suggestions": 1,
+     "seconds": 61,
+     "tokens": {
+      "input": 38718,
+      "cache_write": 0,
+      "cache_read": 89161,
+      "output": 2740
+     },
+     "list_price_usd": 0.1138
+    },
+    {
+     "change": "G",
+     "failures": 12,
+     "suggestions": 0,
+     "seconds": 50,
+     "tokens": {
+      "input": 56078,
+      "cache_write": 0,
+      "cache_read": 213402,
+      "output": 2140
+     },
+     "list_price_usd": 0.1549
+    }
+   ],
+   "found": [
+    "A1",
+    "B1",
+    "B2",
+    "D1",
+    "F1",
+    "F3",
+    "F4"
+   ],
+   "found_as_failure": [
+    "A1",
+    "B1",
+    "D1",
+    "F1",
+    "F3",
+    "F4"
+   ],
+   "failures_raised": 58,
+   "suggestions": 3,
+   "list_price_usd": 0.7445,
+   "version": "0.1.0"
+  },
+  {
+   "harness": "codex",
+   "model": "gpt-6.2-sol",
+   "effort": "low",
+   "run": 1,
+   "reviews": [
+    {
+     "change": "A",
      "failures": 6,
      "suggestions": 2,
      "seconds": 36,
@@ -276,7 +635,8 @@
    "failures_raised": 92,
    "suggestions": 6,
    "list_price_usd": 0.6001,
-   "note": "Prototype of the command. The instruction had no part that asks for a fix and a test."
+   "note": "Prototype of the command. The instruction had no part that asks for a fix and a test.",
+   "version": "prototype"
   },
   {
    "harness": "codex",
@@ -396,7 +756,8 @@
    "failures_raised": 76,
    "suggestions": 12,
    "list_price_usd": 0.6948,
-   "note": "Prototype of the command. The instruction had no part that asks for a fix and a test."
+   "note": "Prototype of the command. The instruction had no part that asks for a fix and a test.",
+   "version": "prototype"
   },
   {
    "harness": "codex",
@@ -522,7 +883,8 @@
    "failures_raised": 81,
    "suggestions": 11,
    "list_price_usd": 0.7372,
-   "note": "Prototype of the command. The instruction had no part that asks for a fix and a test."
+   "note": "Prototype of the command. The instruction had no part that asks for a fix and a test.",
+   "version": "prototype"
   },
   {
    "harness": "claude",
@@ -1531,6 +1893,7 @@
   {
    "model": "gpt-6.2-sol",
    "effort": "low",
+   "version": "prototype",
    "new_failures": 61,
    "held": 51,
    "unsure": 2,
