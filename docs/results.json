@@ -3476,5 +3476,607 @@
     "version": "0.1.0"
    }
   }
+ },
+ "sol_and_sonnet_on_the_same_twelve": {
+  "about": "One run of each model on the same twelve changes. The failures that are none of the twelve known problems were mixed and judged twice, by Claude Opus 5.5 at medium and by Sol at low, without the name of the model that raised them.",
+  "each": [
+   {
+    "change": "A",
+    "harness": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "low",
+    "failures": 5,
+    "known_problems": [
+     "A1"
+    ],
+    "new_failures": 4,
+    "seconds": 34,
+    "list_price_usd": 0.0879,
+    "checked_by_claude_opus_5_5": {
+     "held": 4,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 3
+    },
+    "checked_by_gpt_6_2_sol": {
+     "held": 4,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 2
+    }
+   },
+   {
+    "change": "A",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "failures": 5,
+    "known_problems": [
+     "A1"
+    ],
+    "new_failures": 4,
+    "seconds": 84,
+    "list_price_usd": 0.5421,
+    "checked_by_claude_opus_5_5": {
+     "held": 4,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 4
+    },
+    "checked_by_gpt_6_2_sol": {
+     "held": 4,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 4
+    }
+   },
+   {
+    "change": "B",
+    "harness": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "low",
+    "failures": 4,
+    "known_problems": [
+     "B1",
+     "B2"
+    ],
+    "new_failures": 2,
+    "seconds": 23,
+    "list_price_usd": 0.0907,
+    "checked_by_claude_opus_5_5": {
+     "held": 2,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 1
+    },
+    "checked_by_gpt_6_2_sol": {
+     "held": 2,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 2
+    }
+   },
+   {
+    "change": "B",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "failures": 2,
+    "known_problems": [
+     "B1"
+    ],
+    "new_failures": 1,
+    "seconds": 68,
+    "list_price_usd": 0.372,
+    "checked_by_claude_opus_5_5": {
+     "held": 1,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 1
+    },
+    "checked_by_gpt_6_2_sol": {
+     "held": 1,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 1
+    }
+   },
+   {
+    "change": "C",
+    "harness": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "low",
+    "failures": 2,
+    "known_problems": [],
+    "new_failures": 2,
+    "seconds": 21,
+    "list_price_usd": 0.0909,
+    "checked_by_claude_opus_5_5": {
+     "held": 2,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 1
+    },
+    "checked_by_gpt_6_2_sol": {
+     "held": 2,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 2
+    }
+   },
+   {
+    "change": "C",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "failures": 2,
+    "known_problems": [
+     "C1"
+    ],
+    "new_failures": 1,
+    "seconds": 61,
+    "list_price_usd": 0.2612,
+    "checked_by_claude_opus_5_5": {
+     "held": 1,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 1
+    },
+    "checked_by_gpt_6_2_sol": {
+     "held": 1,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 1
+    }
+   },
+   {
+    "change": "D",
+    "harness": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "low",
+    "failures": 6,
+    "known_problems": [
+     "D1"
+    ],
+    "new_failures": 5,
+    "seconds": 29,
+    "list_price_usd": 0.0886,
+    "checked_by_claude_opus_5_5": {
+     "held": 5,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 1
+    },
+    "checked_by_gpt_6_2_sol": {
+     "held": 5,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 3
+    }
+   },
+   {
+    "change": "D",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "failures": 3,
+    "known_problems": [
+     "D1"
+    ],
+    "new_failures": 2,
+    "seconds": 36,
+    "list_price_usd": 0.2143,
+    "checked_by_claude_opus_5_5": {
+     "held": 2,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 2
+    },
+    "checked_by_gpt_6_2_sol": {
+     "held": 2,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 2
+    }
+   },
+   {
+    "change": "E",
+    "harness": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "low",
+    "failures": 4,
+    "known_problems": [],
+    "new_failures": 4,
+    "seconds": 23,
+    "list_price_usd": 0.0671,
+    "checked_by_claude_opus_5_5": {
+     "held": 4,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 1
+    },
+    "checked_by_gpt_6_2_sol": {
+     "held": 4,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 4
+    }
+   },
+   {
+    "change": "E",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "failures": 5,
+    "known_problems": [
+     "E1"
+    ],
+    "new_failures": 4,
+    "seconds": 76,
+    "list_price_usd": 0.4179,
+    "checked_by_claude_opus_5_5": {
+     "held": 4,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 4
+    },
+    "checked_by_gpt_6_2_sol": {
+     "held": 4,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 4
+    }
+   },
+   {
+    "change": "F",
+    "harness": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "low",
+    "failures": 21,
+    "known_problems": [
+     "F1",
+     "F3",
+     "F4"
+    ],
+    "new_failures": 18,
+    "seconds": 64,
+    "list_price_usd": 0.1231,
+    "checked_by_claude_opus_5_5": {
+     "held": 18,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 8
+    },
+    "checked_by_gpt_6_2_sol": {
+     "held": 18,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 17
+    }
+   },
+   {
+    "change": "F",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "failures": 9,
+    "known_problems": [
+     "F1",
+     "F4"
+    ],
+    "new_failures": 7,
+    "seconds": 109,
+    "list_price_usd": 0.4963,
+    "checked_by_claude_opus_5_5": {
+     "held": 7,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 5
+    },
+    "checked_by_gpt_6_2_sol": {
+     "held": 7,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 6
+    }
+   },
+   {
+    "change": "G",
+    "harness": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "low",
+    "failures": 10,
+    "known_problems": [],
+    "new_failures": 10,
+    "seconds": 36,
+    "list_price_usd": 0.1,
+    "checked_by_claude_opus_5_5": {
+     "held": 8,
+     "unsure": 1,
+     "did_not_hold": 1,
+     "held_and_worth_a_warning": 0
+    },
+    "checked_by_gpt_6_2_sol": {
+     "held": 9,
+     "unsure": 0,
+     "did_not_hold": 1,
+     "held_and_worth_a_warning": 9
+    }
+   },
+   {
+    "change": "G",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "failures": 3,
+    "known_problems": [],
+    "new_failures": 3,
+    "seconds": 68,
+    "list_price_usd": 0.4739,
+    "checked_by_claude_opus_5_5": {
+     "held": 3,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 3
+    },
+    "checked_by_gpt_6_2_sol": {
+     "held": 3,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 3
+    }
+   },
+   {
+    "change": "H",
+    "harness": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "low",
+    "failures": 6,
+    "known_problems": [],
+    "new_failures": 6,
+    "seconds": 36,
+    "list_price_usd": 0.0903,
+    "checked_by_claude_opus_5_5": {
+     "held": 6,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 2
+    },
+    "checked_by_gpt_6_2_sol": {
+     "held": 6,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 6
+    }
+   },
+   {
+    "change": "H",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "failures": 4,
+    "known_problems": [],
+    "new_failures": 4,
+    "seconds": 61,
+    "list_price_usd": 0.2697,
+    "checked_by_claude_opus_5_5": {
+     "held": 4,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 2
+    },
+    "checked_by_gpt_6_2_sol": {
+     "held": 4,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 4
+    }
+   },
+   {
+    "change": "M",
+    "harness": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "low",
+    "failures": 6,
+    "known_problems": [],
+    "new_failures": 6,
+    "seconds": 29,
+    "list_price_usd": 0.0908,
+    "checked_by_claude_opus_5_5": {
+     "held": 5,
+     "unsure": 1,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 2
+    },
+    "checked_by_gpt_6_2_sol": {
+     "held": 6,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 6
+    }
+   },
+   {
+    "change": "M",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "failures": 1,
+    "known_problems": [],
+    "new_failures": 1,
+    "seconds": 70,
+    "list_price_usd": 0.4232,
+    "checked_by_claude_opus_5_5": {
+     "held": 1,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 1
+    },
+    "checked_by_gpt_6_2_sol": {
+     "held": 1,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 1
+    }
+   },
+   {
+    "change": "N",
+    "harness": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "low",
+    "failures": 6,
+    "known_problems": [],
+    "new_failures": 6,
+    "seconds": 41,
+    "list_price_usd": 0.151,
+    "checked_by_claude_opus_5_5": {
+     "held": 4,
+     "unsure": 1,
+     "did_not_hold": 1,
+     "held_and_worth_a_warning": 1
+    },
+    "checked_by_gpt_6_2_sol": {
+     "held": 5,
+     "unsure": 0,
+     "did_not_hold": 1,
+     "held_and_worth_a_warning": 4
+    }
+   },
+   {
+    "change": "N",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "failures": 2,
+    "known_problems": [],
+    "new_failures": 2,
+    "seconds": 112,
+    "list_price_usd": 0.6375,
+    "checked_by_claude_opus_5_5": {
+     "held": 2,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 1
+    },
+    "checked_by_gpt_6_2_sol": {
+     "held": 2,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 2
+    }
+   },
+   {
+    "change": "P",
+    "harness": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "low",
+    "failures": 8,
+    "known_problems": [],
+    "new_failures": 8,
+    "seconds": 39,
+    "list_price_usd": 0.1218,
+    "checked_by_claude_opus_5_5": {
+     "held": 5,
+     "unsure": 0,
+     "did_not_hold": 3,
+     "held_and_worth_a_warning": 1
+    },
+    "checked_by_gpt_6_2_sol": {
+     "held": 8,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 6
+    }
+   },
+   {
+    "change": "P",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "failures": 2,
+    "known_problems": [],
+    "new_failures": 2,
+    "seconds": 106,
+    "list_price_usd": 0.4892,
+    "checked_by_claude_opus_5_5": {
+     "held": 2,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 1
+    },
+    "checked_by_gpt_6_2_sol": {
+     "held": 2,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 2
+    }
+   },
+   {
+    "change": "Q",
+    "harness": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "low",
+    "failures": 5,
+    "known_problems": [],
+    "new_failures": 5,
+    "seconds": 32,
+    "list_price_usd": 0.1184,
+    "checked_by_claude_opus_5_5": {
+     "held": 5,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 0
+    },
+    "checked_by_gpt_6_2_sol": {
+     "held": 5,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 2
+    }
+   },
+   {
+    "change": "Q",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "failures": 1,
+    "known_problems": [],
+    "new_failures": 1,
+    "seconds": 89,
+    "list_price_usd": 0.4269,
+    "checked_by_claude_opus_5_5": {
+     "held": 1,
+     "unsure": 0,
+     "did_not_hold": 0,
+     "held_and_worth_a_warning": 1
+    },
+    "checked_by_gpt_6_2_sol": {
+     "held": 0,
+     "unsure": 0,
+     "did_not_hold": 1,
+     "held_and_worth_a_warning": 0
+    }
+   }
+  ],
+  "two_checkers": {
+   "both_worth_a_warning": 45,
+   "only_claude_opus_5_5": 2,
+   "only_gpt_6_2_sol": 48,
+   "neither": 13
+  },
+  "problems_worth_a_warning_to_claude_opus_5_5": {
+   "only_sonnet": 13,
+   "only_sol": 8,
+   "both": 14
+  },
+  "judged_a_second_time_by_claude_opus_5_5": {
+   "gpt_6_2_sol": {
+    "failures": 31,
+    "same_on_worth_a_warning": 26
+   },
+   "claude_sonnet_5_6": {
+    "failures": 21,
+    "same_on_worth_a_warning": 21
+   }
+  }
  }
 }

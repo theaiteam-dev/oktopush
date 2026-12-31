@@ -8,9 +8,10 @@ behind every table are in [results.json](results.json).
 - **One check finds half or more of the known problems, never all of them.**
   There are twelve. Sol, the default of `codex`, found 7, 6 and 7 of them in
   three runs. Sonnet 5.6, the default of `claude`, found 7 and 9 in two.
-- **The two differ in how much they raise.** On the same seven changes Sol
-  raised 52 to 58 failures, Sonnet 5.6 raised 29. All 21 new ones of Sonnet that
-  were checked held. Of 31 that Sol raised on five other changes, 26 held.
+- **The two differ in how much they raise.** On the same twelve changes Sol raised
+  83 failures and Sonnet 5.6 raised 39. Most of both are true. How many are worth
+  a warning depends on who checks: a Claude model says 26 of Sonnet's 32 new ones
+  and 21 of Sol's 76, Sol says 30 and 63.
 - **A check takes about half a minute with Sol** and mostly one to two minutes
   with Sonnet. At list price that is about $0.10 and $0.40. You pay with your
   subscription, not with this money.
@@ -190,15 +191,77 @@ knowing which model had raised them.
 | Sol, low, on 5 changes | 31 | 26 | 1 | 4 | 5 |
 | Sol, low (prototype), on 10 changes | 61 | 51 | 2 | 8 | 17 |
 
-- **They are not on the same code.** The prototype's 61 come from ten changes, and
-  three of those are among the seven. On these three, 15 of 18 held. The 31 of
-  version 0.1.0 come from five changes outside the seven: H, M, N and two more, P
-  and Q, in Python and in GDScript.
+- **They are not on the same code,** so the rows cannot be compared. The next
+  section compares Sol and Sonnet 5.6 on the same code. The prototype's 61 come
+  from ten changes, and three of those are among the seven. On these three, 15 of
+  18 held. The 31 of version 0.1.0 come from five changes outside the seven: H, M,
+  N and two more, P and Q, in Python and in GDScript.
 - **"Held" means that the statement is true.** Of Sol's true ones, a third
   of the prototype's and a fifth of version 0.1.0's were worth a warning. The
   others were small.
 - **The checker is a Claude model,** like Sonnet. It may agree with Sonnet more
   easily. We looked up five of Sonnet's 21 in the code, and all five were true.
+
+### Sol and Sonnet on the same code
+
+Here both read the same twelve changes once: the seven, and H, M, N, P and Q. The
+failures that are none of the twelve known problems were mixed, 76 of Sol and 32
+of Sonnet 5.6, and checked in one list for each change, without the name of the
+model that raised them. What counts as a clear difference was written down
+first: a share worth a warning that is at least 20 points higher on both groups
+of changes and unlikely to be chance (p below 0.05), or a quarter more warnings in
+total.
+
+The first checker was Claude Opus 5.5 again. Because it is a Claude model, we then
+gave the same list to Sol as a second checker. That step was not planned.
+
+| One run of each | Sol, the seven | Sonnet, the seven | Sol, five others | Sonnet, five others | Sol, all | Sonnet, all |
+|---|---:|---:|---:|---:|---:|---:|
+| Failures raised | 52 | 29 | 31 | 10 | 83 | 39 |
+| Of these, known problems | 7 | 7 | 0 | 0 | 7 | 7 |
+| New ones, checked | 45 | 22 | 31 | 10 | 76 | 32 |
+| True, says Claude Opus 5.5 | 43 (96%) | 22 (100%) | 25 (81%) | 10 (100%) | 68 (89%) | 32 (100%) |
+| True, says Sol | 44 (98%) | 22 (100%) | 30 (97%) | 9 (90%) | 74 (97%) | 31 (97%) |
+| Worth a warning, says Claude Opus 5.5 | 15 (33%) | 20 (91%) | 6 (19%) | 6 (60%) | 21 (28%) | 26 (81%) |
+| Worth a warning, says Sol | 39 (87%) | 21 (95%) | 24 (77%) | 9 (90%) | 63 (83%) | 30 (94%) |
+| Median time | 29 s | 68 s | 36 s | 89 s | 33 s | 73 s |
+| List price for one | $0.09 | $0.40 | $0.11 | $0.45 | $0.10 | $0.42 |
+
+- **To the Claude model the difference is clear,** and it is not only the code. A
+  failure of Sonnet is worth a warning far more often on both groups of changes.
+- **To Sol it is not clear.** Sol calls most failures of both models worth a
+  warning. So this number says as much about the checker as about the reviewer.
+  The two checkers disagree on it for 50 of the 108 failures, and in 48 of these
+  Sol is the one that wants a warning. No person has judged them.
+- **What both checkers say:** at least 89% of what each model raised is true, and
+  a failure of Sonnet is worth a warning more often than one of Sol. To Sol the
+  gap is 11 points, which can be chance.
+- **How many failures worth a warning you get** depends on the checker too. Over
+  all twelve changes, with the known problems added, the Claude model counts 28
+  from Sol and 33 from Sonnet, which is not a clear difference. Sol counts 70 and
+  37.
+- **The code matters too.** Both checkers give both models a lower share on H, M,
+  N, P and Q than on the seven.
+- **A second look is not always the same.** The Claude model had checked 52 of
+  these before. It changed its mind on "worth a warning" for 5 of Sol's 31 and for
+  none of Sonnet's 21.
+
+**What one finds and the other does not.** We put failures about the same problem
+together, with the model hidden, and looked for each problem in everything the
+other model had said, suggestions included. That gives 35 new problems that are
+worth a warning to the Claude model:
+
+|  | Both | Only Sol | Only Sonnet |
+|---|---:|---:|---:|
+| New problems | 14 | 8 | 13 |
+| Of the twelve known, in the same runs | 5: A1, B1, D1, F1, F4 | 2: B2, F3 | 2: C1, E1 |
+
+- **Only Sonnet** named, for example, new paths without a test, a retry that does
+  the same work twice, a retry without a pause, and steps that a log misses.
+- **Only Sol** named, for example, optional parts that take the whole service down
+  when they fail, and a short download that counts as a permanent error.
+- **On the five other changes** they name nearly the same problems, five of seven.
+- This is one run of each. Another run of the same model also finds other things.
 
 ## Who judges your answers
 
@@ -377,7 +440,7 @@ matter more to you than a short list.
   them, and each loop ran once.
 - **Whether more effort helps.** Sonnet 5.6 ran once at high. Sol ran only at low
   on these seven.
-- **How many of Sol's other failures are true on the seven.** In version 0.1.0
-  only those of one run on five other changes were checked.
+- **How many failures are worth a warning to a person.** Two models checked them,
+  and they disagree on nearly half.
 - **How well a model judges answers on other branches.** The seven that matter
   come from two changes.
