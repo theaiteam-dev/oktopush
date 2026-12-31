@@ -10,7 +10,7 @@ behind every table are in [results.json](results.json).
   three runs. Sonnet 5.6, the default of `claude`, found 7 and 9 in two.
 - **The two differ in how much they raise.** On the same seven changes Sol
   raised 52 to 58 failures, Sonnet 5.6 raised 29. All 21 new ones of Sonnet that
-  were checked held. Of 61 that a prototype with Sol raised, 51 held.
+  were checked held. Of 31 that Sol raised on five other changes, 26 held.
 - **A check takes about half a minute with Sol** and mostly one to two minutes
   with Sonnet. At list price that is about $0.10 and $0.40. You pay with your
   subscription, not with this money.
@@ -48,7 +48,7 @@ medium, which had not found it.
 **The runs.** Every model got the same code and, except for the prototype below,
 the same instruction. A problem counts as found when a finding of any severity
 names it. Which finding matches which problem was decided by reading, with the
-name of the model hidden, except for Sol in version 0.1.0, see below.
+name of the model hidden.
 
 **Who did the reading.** The coding agent that wrote oktopush, a Claude model.
 Where this page says "we read", it was that agent. No person has checked its
@@ -57,8 +57,10 @@ matches one by one.
 **Two versions with Sol.** The first three runs with Sol used a prototype. Its
 instruction did not have the part that asks for a fix and a test, and it let
 codex read the repository's AGENTS.md. The other three used the command as it is
-in version 0.1.0. In those three the agent that did the reading knew the model.
-The rows say which is which. The Claude runs had the instruction of 0.1.0.
+in version 0.1.0. The agent that did the reading knew the version of those three
+at first. It read them again later, mixed with the prototype's and with the
+version hidden, and came to the same matches. The rows say which is which. The
+Claude runs had the instruction of 0.1.0.
 
 **Changes seen before.** B, C, E and G were also used while the instruction was
 being written, so the numbers may be a little too good.
@@ -121,8 +123,8 @@ They are in the order of their size.
   six with Sol did. Sol found F3 every time, and no run with Sonnet did.
 - **Sol finds less than its prototype did.** Most of the difference is in the two
   missing tests, E1 and G1. The prototype named them in five of six chances,
-  version 0.1.0 in none of six. A likely reason is that the instruction now asks
-  for a fix and a test with every failure. We have not tested that.
+  version 0.1.0 in none of six. We looked for the reason and found
+  only a part of it, see [Asking for missing tests](#asking-for-missing-tests).
 - **Every run of every model failed all seven changes.** So "it would have
   stopped this pull request" is true everywhere and says nothing.
 - **Sonnet 5.5 at high found as much as 5.6 for less money.** It is not the
@@ -185,13 +187,16 @@ knowing which model had raised them.
 |---|---:|---:|---:|---:|---:|
 | Sonnet 5.6, medium, on 7 changes | 21 | 21 | 0 | 0 | 19 |
 | Sonnet 5.5, high, on 6 changes | 12 | 12 | 0 | 0 | 8 |
+| Sol, low, on 5 changes | 31 | 26 | 1 | 4 | 5 |
 | Sol, low (prototype), on 10 changes | 61 | 51 | 2 | 8 | 17 |
 
-- **The two are not on the same code.** Sol's 61 are from the prototype. They
-  come from ten changes, and three of those are among the seven. On these three,
-  15 of 18 held.
-- **"Held" means that the statement is true.** About a third of Sol's true ones
-  were worth a warning, the others were small.
+- **They are not on the same code.** The prototype's 61 come from ten changes, and
+  three of those are among the seven. On these three, 15 of 18 held. The 31 of
+  version 0.1.0 come from five changes outside the seven: H, M, N and two more, P
+  and Q, in Python and in GDScript.
+- **"Held" means that the statement is true.** Of Sol's true ones, a third
+  of the prototype's and a fifth of version 0.1.0's were worth a warning. The
+  others were small.
 - **The checker is a Claude model,** like Sonnet. It may agree with Sonnet more
   easily. We looked up five of Sonnet's 21 in the code, and all five were true.
 
@@ -286,8 +291,8 @@ yours really needed.
 
 ## Tried and not kept
 
-All of this was tried with the prototype and Sol, and is compared with the
-prototype's 9, 7 and 10.
+The first five were tried with the prototype and Sol, and are compared with the
+prototype's 9, 7 and 10. The one about missing tests comes after them.
 
 - **A list of rules made from many earlier reviews.** Four runs of Sol with it
   found 8, 10, 9 and 9 of the twelve.
@@ -309,6 +314,56 @@ other six, four came out better with the note by our reading and one slightly
 worse. We also tried a note that lists the needed fix under "leaves alone". The
 failures stayed open in 8 of 8 cases.
 
+### Asking for missing tests
+
+Version 0.1.0 never names the two missing tests, E1 and G1, and the prototype
+did in five of six chances. The instruction for finding problems is the same,
+word for word. Three things are different: 0.1.0 also asks for a fix and a test
+with every failure, each finding has a field for both, and codex no longer takes
+an AGENTS.md as its instructions. The last one is not the reason. E has no such
+file. Those of G lie in subfolders, and codex, started at the root, does not put
+them into its prompt. We looked at that prompt to be sure.
+
+We tried two versions of 0.1.0 with one change each. What counts as clearly
+better was written down before the first run.
+
+- **One line more:** "A missing test is a problem like any other: report it as
+  its own finding. `fix` then names the test to add, and `test` stays empty."
+- **Two questions:** the first asks only for the problems, a second one would ask
+  for fix and test. Only the first was run, on E and G.
+
+| Sol, low, three runs | E1 named | G1 named | Failures on E and G | Found of the twelve | Failures on the seven |
+|---|---:|---:|---:|---:|---:|
+| 0.1.0 | 0 of 3 | 0 of 3 | 14, 17, 17 | 7, 6, 7 | 52, 52, 58 |
+| 0.1.0 with the line | 3 of 3 | 2 of 3 | 24, 27, 22 | 8, 9, 9 | 75, 75, 73 |
+| Two questions, the first | 2 of 3 | 0 of 3 | 23, 26, 19 | not run | not run |
+| Prototype | 2 of 3 | 3 of 3 | 30, 27, 25 | 9, 7, 10 | 92, 76, 81 |
+
+| Sol, low, one run on five other changes | Failures | Held | Unsure | Did not hold | Held and worth a warning |
+|---|---:|---:|---:|---:|---:|
+| 0.1.0 | 31 | 26 | 1 | 4 | 5 |
+| 0.1.0 with the line | 35 | 30 | 0 | 5 | 5 |
+
+- **With the line Sol finds more:** 8, 9 and 9 of the twelve, all of them as
+  failures. 0.1.0 found 7, 6 and 7.
+- **It also raises more:** 75, 75 and 73 failures on the seven changes. 0.1.0
+  raised 52, 52 and 58. Our limit was 68.
+- **On five other changes it was no better.** None of them was used to write the
+  instruction. With the line Sol raised nine failures about missing or weak tests
+  there, without it two. All eleven were true, and the checker called none of them
+  worth a warning. The line was written for E1 and G1, so finding those two says
+  less than this does.
+- **Sonnet did not need it.** We ran it only on E and G. It named E1 in both runs
+  with and without the line, and G1 in none. With the line it raised 25 failures
+  in the two runs, without it 15. Our limit was half more.
+- **The request for a fix and a test explains only a part.** Without it Sol
+  raises 23 failures on E and G on average. 0.1.0 raises 16, the prototype 27.
+  But it named a missing test in only two of six chances. With so few runs we
+  cannot say whether the rest is chance.
+
+So the instruction stays as it is. The line is worth another try if missing tests
+matter more to you than a short list.
+
 ## What is not known
 
 - **How many problems everybody missed.** All twelve were raised in the review
@@ -322,7 +377,7 @@ failures stayed open in 8 of 8 cases.
   them, and each loop ran once.
 - **Whether more effort helps.** Sonnet 5.6 ran once at high. Sol ran only at low
   on these seven.
-- **How many of Sol's other failures are true in version 0.1.0.** Only those of
-  the prototype were checked, and mostly on other changes.
+- **How many of Sol's other failures are true on the seven.** In version 0.1.0
+  only those of one run on five other changes were checked.
 - **How well a model judges answers on other branches.** The seven that matter
   come from two changes.

@@ -193,9 +193,8 @@ without knowing that. This is what one check of all seven finds:
   it. So a PASS does not mean that the branch is right.
 - **Sonnet raises about half of what Sol raises.** Another model checked failures
   that were not among the twelve. Of Sonnet's 21 all held, and 19 were worth a
-  warning. Of 61 that a prototype with Sol raised, mostly on other pull requests,
-  51 held and 17 were worth a warning. For Sol as it is now this has not been
-  checked.
+  warning. Of 31 that Sol raised on five other pull requests, 26 held and 5
+  were worth a warning.
 - **Sonnet is softer as the judge of answers.** Of 22 saved answers of a coding
   agent, Sol sent seven back in both of its rounds, rightly. Sonnet 5.6 sent
   back four of them in one round and five in the other.
