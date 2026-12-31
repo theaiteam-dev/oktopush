@@ -191,10 +191,10 @@ without knowing that. This is what one check of all seven finds:
 
 - **Twelve is a small number,** and a problem that nobody has seen is not in
   it. So a PASS does not mean that the branch is right.
-- **Sonnet raises about half of what Sol raises.** Another model checked failures
-  that were not among the twelve. Of Sonnet's 21 all held, and 19 were worth a
-  warning. Of 31 that Sol raised on five other pull requests, 26 held and 5
-  were worth a warning.
+- **Sonnet raises about half of what Sol raises.** On the seven and five more pull
+  requests that is 39 failures against 83. Most of both are true. How many are worth
+  a warning depends on who checks. Of the new ones, a Claude model picks 26 of
+  Sonnet's 32 and 21 of Sol's 76. Sol picks 30 and 63.
 - **Sonnet is softer as the judge of answers.** Of 22 saved answers of a coding
   agent, Sol sent seven back in both of its rounds, rightly. Sonnet 5.6 sent
   back four of them in one round and five in the other.
