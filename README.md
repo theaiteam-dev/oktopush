@@ -108,6 +108,9 @@ For each of the three, the first that is set counts:
    `~/.config/oktopush/config.json`
 4. the default
 
+- **Name the harness together with a model.** `--model` or `OKTOPUSH_MODEL` alone
+  goes to the harness that is in effect. Up to version 0.1.0 the default was
+  codex, so a Sol model set alone now needs `--harness codex` next to it.
 - **Model and effort are saved for each harness.** When you switch, a Claude
   model does not end up with codex. In the environment, a model next to
   `OKTOPUSH_HARNESS` counts only for that harness.
