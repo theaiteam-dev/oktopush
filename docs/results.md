@@ -48,7 +48,7 @@ medium, which had not found it.
 **The runs.** Every model got the same code and, except for the prototype below,
 the same instruction. A problem counts as found when a finding of any severity
 names it. Which finding matches which problem was decided by reading, with the
-name of the model hidden.
+name of the model hidden, except for Sol in version 0.1.0, see below.
 
 **Who did the reading.** The coding agent that wrote oktopush, a Claude model.
 Where this page says "we read", it was that agent. No person has checked its
@@ -258,8 +258,8 @@ What went wrong:
   and the code was right in the end, but it took six checks.
 - **Code that nobody needed.** In H the agent added about 14 lines of special
   cases. The authors' own version does without them.
-- **A small fix that was not made.** In J the agent answered a true failure with
-  "there is no way to do this". The check accepted that and listed it for a
+- **A small fix that was not made.** In J the agent answered a true failure by
+  saying that it could not be done. The check accepted that and listed it for a
   person. The authors found a small way.
 - **A list that somebody has to read.** G ended with five problems left for a
   person. All were real, small, and had a fair reason against the fix.

@@ -163,8 +163,10 @@ harness read the same change. Nothing else deletes it.
 
 - **A new problem far from your last change does not fail.** After the first
   check, a critical finding or a warning counts only within ten lines of what
-  changed since. Anything else is printed with "does not fail", also a caller in
-  another file that your fix broke. Read these lines.
+  changed since. In a file without changed lines to go by, such as a deleted or
+  binary one, it counts anywhere, and after a rebase or a merge of the base
+  everything counts. Anything else is printed with "does not fail", also a caller
+  in another file that your fix broke. Read these lines.
 - **Some changes are not seen:** files marked `assume-unchanged` or
   `skip-worktree` in git, and uncommitted changes inside a submodule. Of a file
   that `.gitattributes` marks as `-diff`, the model gets only the name.
@@ -189,10 +191,11 @@ without knowing that. This is what one check of all seven finds:
 
 - **Twelve is a small number,** and a problem that nobody has seen is not in
   it. So a PASS does not mean that the branch is right.
-- **Sonnet raises about half of what Sol raises, and more of it is true.**
-  Another model checked failures that were not among the twelve. Of Sonnet's 21
-  all held, and 19 were worth a warning. Of 61 that a prototype with Sol raised,
-  mostly on other pull requests, 51 held and 17 were worth a warning.
+- **Sonnet raises about half of what Sol raises.** Another model checked failures
+  that were not among the twelve. Of Sonnet's 21 all held, and 19 were worth a
+  warning. Of 61 that a prototype with Sol raised, mostly on other pull requests,
+  51 held and 17 were worth a warning. For Sol as it is now this has not been
+  checked.
 - **Sonnet is softer as the judge of answers.** Of 22 saved answers of a coding
   agent, Sol sent seven back in both of its rounds, rightly. Sonnet 5.6 sent
   back four of them in one round and five in the other.
