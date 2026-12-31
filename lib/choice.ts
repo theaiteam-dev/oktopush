@@ -64,19 +64,25 @@ function readSaved(): Saved {
   return saved as Saved;
 }
 
+/** Claude, or codex when only codex is installed. A login is not looked at: the one that is not logged in says so. */
+function usualHarness(): Value {
+  if (!Bun.which("claude") && Bun.which("codex")) return { value: "codex", from: "default, claude is not installed" };
+  return { value: "claude", from: "default" };
+}
+
 export function choose(options: Options): Choice {
   const saved = readSaved();
   const environment = (setting: string) => process.env[inEnvironment(setting)] || undefined;
-  const pick = (option: keyof Options, inEffect: string | undefined, kept: string | undefined, usual: string): Value => {
+  const pick = (option: keyof Options, inEffect: string | undefined, kept: string | undefined, usual: Value): Value => {
     if (options[option] !== undefined) return { value: options[option], from: `--${option}` };
     if (inEffect !== undefined) return { value: inEffect, from: inEnvironment(option) };
-    return kept !== undefined ? { value: kept, from: "saved" } : { value: usual, from: "default" };
+    return kept !== undefined ? { value: kept, from: "saved" } : usual;
   };
-  const picked = pick("harness", environment("harness"), saved.harness, "codex");
+  const picked = pick("harness", environment("harness"), saved.harness, usualHarness());
   const harness = known(picked.value, picked.from);
   // A model in the environment next to a harness is meant for that harness, and not for another one that an option asks for.
   const meant = [undefined, harness].includes(environment("harness") as HarnessName | undefined);
-  const setting = (s: (typeof SETTINGS)[number]) => pick(s, meant ? environment(s) : undefined, saved[harness]?.[s], HARNESSES[harness][s]);
+  const setting = (s: (typeof SETTINGS)[number]) => pick(s, meant ? environment(s) : undefined, saved[harness]?.[s], { value: HARNESSES[harness][s], from: "default" });
   return { harness: { value: harness, from: picked.from }, model: setting("model"), effort: setting("effort") };
 }
 

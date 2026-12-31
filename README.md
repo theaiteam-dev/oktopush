@@ -9,11 +9,11 @@ oktopush checks before the push, on your machine. OKtoMerge reviews every push
 to the pull request and reports one check that says when it is ready to merge.
 See [Before and after the push](#before-and-after-the-push).
 
-**You choose who reviews.** codex with Sol is the default. This saves another
-choice for you on this machine:
+**You choose who reviews.** Claude with Sonnet 5.6 is the default, or codex with
+Sol if only codex is installed. This saves another choice for you on this machine:
 
 ```bash
-oktopush use claude                    # or: oktopush use codex
+oktopush use codex                     # or: oktopush use claude
 oktopush use claude --model claude-opus-5-6 --effort high
 oktopush use                           # shows what is in effect, and why
 ```
@@ -68,7 +68,7 @@ oktopush                                  # only the open failures and what chan
 
 | Option | Default | |
 |---|---|---|
-| `--harness` | `codex` | `codex` or `claude` |
+| `--harness` | `claude`, or `codex` if only codex is installed | `codex` or `claude` |
 | `--model`, `--effort` | see below | Anything the harness knows. |
 | `--base` | `origin/main` | What the branch is compared with. Fetch first. |
 | `--json` | | For a program: verdict, findings, harness, model and tokens. The exit codes are the same. `COULD_NOT_RUN` is the verdict of exit 2. |
@@ -117,8 +117,8 @@ For each of the three, the first that is set counts:
   could pick its own reviewer. Its `AGENTS.md` and `CLAUDE.md` are read as files
   under review and not as instructions.
 - **One branch, one log.** What one harness found the other can judge in a
-  later run. If the chosen one cannot run, oktopush says so and stops. It never
-  switches by itself.
+  later run. If the chosen one cannot run, for example because it is not logged
+  in, oktopush says so and stops. It never switches by itself.
 - **From an agent in Claude Code** it works too. The reviewer gets nothing of
   the session around it. The agent's shell stops a command after two minutes
   unless it is told otherwise, and a check with Claude can take longer: give
@@ -194,7 +194,8 @@ without knowing that. This is what one check of all seven finds:
 - **Sonnet raises about half of what Sol raises.** On the seven and five more pull
   requests that is 39 failures against 83. Most of both are true. How many are worth
   a warning depends on who checks. Of the new ones, a Claude model picks 26 of
-  Sonnet's 32 and 21 of Sol's 76. Sol picks 30 and 63.
+  Sonnet's 32 and 21 of Sol's 76. Sol picks 30 and 63. This is why Claude is the
+  default: a coding agent works on every failure, also on one that is not worth it.
 - **Sonnet is softer as the judge of answers.** Of 22 saved answers of a coding
   agent, Sol sent seven back in both of its rounds, rightly. Sonnet 5.6 sent
   back four of them in one round and five in the other.
