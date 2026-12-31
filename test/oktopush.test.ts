@@ -168,6 +168,8 @@ describe("the first run", () => {
     const args = r.args(1);
     expect(args).toContain('-m some-model -c model_reasoning_effort="high"');
     expect(args).toContain("-s read-only");
+    // An AGENTS.md on the branch would otherwise be an instruction to the reviewer.
+    expect(args).toContain("-c project_doc_max_bytes=0");
     expect(readFileSync(join(r.fake, "keys-1"), "utf8").trim()).toBe("");
   });
 });

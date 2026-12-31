@@ -37,6 +37,8 @@ export function askCodex({ prompt, schema, model, effort }: Question): Reply {
     needSandbox(env);
     const r = spawnSync("codex", [
       "exec", "-m", model, "-c", `model_reasoning_effort=${JSON.stringify(effort)}`, "-c", 'web_search="disabled"',
+      // Otherwise codex takes the AGENTS.md of the branch as its instructions, and a branch could tell its reviewer to find nothing.
+      "-c", "project_doc_max_bytes=0",
       "-s", "read-only", "--ignore-user-config", "--ephemeral", "--json",
       "--output-schema", schemaFile, "-o", answerFile, "-",
     ], { env, input: prompt, encoding: "utf8", timeout: TIME_LIMIT_MS, maxBuffer: 256 * 1024 * 1024 });
