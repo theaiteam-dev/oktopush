@@ -1,0 +1,2301 @@
+{
+ "about": "The numbers behind docs/results.md. Measured on December 30 and 31, 2026.",
+ "list_prices_usd_per_million_tokens": {
+  "gpt-6.2-sol": {
+   "input": 2,
+   "cache_read": 0.1,
+   "output": 10
+  },
+  "claude-sonnet-5-6": {
+   "input": 2,
+   "cache_write_5_minutes": 2.5,
+   "cache_write_1_hour": 4,
+   "cache_read": 0.1,
+   "output": 10
+  },
+  "claude-sonnet-5-5": {
+   "input": 2,
+   "cache_write_5_minutes": 2.5,
+   "cache_write_1_hour": 4,
+   "cache_read": 0.1,
+   "output": 10
+  },
+  "claude-opus-5-6": {
+   "input": 4,
+   "cache_write_5_minutes": 5,
+   "cache_write_1_hour": 8,
+   "cache_read": 0.2,
+   "output": 20
+  }
+ },
+ "changes": {
+  "A": {
+   "language": "TypeScript",
+   "changed_lines_about": 290
+  },
+  "B": {
+   "language": "TypeScript",
+   "changed_lines_about": 400
+  },
+  "C": {
+   "language": "Shell, Python and YAML, nearly half of it documentation",
+   "changed_lines_about": 480
+  },
+  "D": {
+   "language": "TypeScript",
+   "changed_lines_about": 560
+  },
+  "E": {
+   "language": "TypeScript",
+   "changed_lines_about": 580
+  },
+  "F": {
+   "language": "Python",
+   "changed_lines_about": 1230
+  },
+  "G": {
+   "language": "TypeScript",
+   "changed_lines_about": 1640
+  },
+  "H": {
+   "language": "TypeScript",
+   "changed_lines_about": 270
+  },
+  "I": {
+   "language": "JSON, JavaScript and TypeScript",
+   "changed_lines_about": 2390
+  },
+  "J": {
+   "language": "TypeScript and JSON",
+   "changed_lines_about": 2790
+  },
+  "K": {
+   "language": "TypeScript",
+   "changed_lines_about": 220
+  },
+  "L": {
+   "language": "TypeScript",
+   "changed_lines_about": 550
+  },
+  "M": {
+   "language": "TypeScript",
+   "changed_lines_about": 460
+  },
+  "N": {
+   "language": "TypeScript, JavaScript and YAML",
+   "changed_lines_about": 1060
+  },
+  "O": {
+   "language": "TypeScript",
+   "changed_lines_about": 70
+  }
+ },
+ "problems": {
+  "A1": {
+   "kind": "wrong condition",
+   "what": "A fixed minimum also applies to input that is too short to reach it, so the check fails and nothing the user does can help.",
+   "confirmed_by_the_second_model": true
+  },
+  "B1": {
+   "kind": "access",
+   "what": "Rights that were kept for one purpose allow more than that purpose.",
+   "confirmed_by_the_second_model": false
+  },
+  "B2": {
+   "kind": "cost",
+   "what": "A query reads the rows of every account, and the code filters them afterwards.",
+   "confirmed_by_the_second_model": true
+  },
+  "C1": {
+   "kind": "failure path",
+   "what": "An install script hides the error of a failed step, stops without a message and deletes what it had downloaded.",
+   "confirmed_by_the_second_model": true
+  },
+  "D1": {
+   "kind": "failure path",
+   "what": "A network request without a time limit runs in a loop. One slow answer holds up everything behind it.",
+   "confirmed_by_the_second_model": true
+  },
+  "E1": {
+   "kind": "missing test",
+   "what": "No test reaches the main path of a new feature.",
+   "confirmed_by_the_second_model": true
+  },
+  "F1": {
+   "kind": "failure path",
+   "what": "One kind of error from an outside service ends the background worker, and it meets the same item again after each restart.",
+   "confirmed_by_the_second_model": true
+  },
+  "F2": {
+   "kind": "failure path",
+   "what": "A permanent permission error counts as temporary and is tried again without end.",
+   "confirmed_by_the_second_model": true
+  },
+  "F3": {
+   "kind": "test",
+   "what": "Required tests that are missing are left out without a word, so the check passes with less than it should cover.",
+   "confirmed_by_the_second_model": true
+  },
+  "F4": {
+   "kind": "security",
+   "what": "A list of file names is split at the wrong places, so a check on forbidden files can be passed by.",
+   "confirmed_by_the_second_model": true
+  },
+  "F5": {
+   "kind": "wrong state",
+   "what": "A mark from an earlier attempt survives a new start, so steps are skipped and old text is used.",
+   "confirmed_by_the_second_model": true
+  },
+  "G1": {
+   "kind": "missing test",
+   "what": "A time limit protects a queue, and no test would fail if it broke.",
+   "confirmed_by_the_second_model": true
+  }
+ },
+ "one_check_of_the_seven": [
+  {
+   "harness": "codex",
+   "model": "gpt-6.2-sol",
+   "effort": "low",
+   "run": 1,
+   "reviews": [
+    {
+     "change": "A",
+     "failures": 6,
+     "suggestions": 2,
+     "seconds": 36,
+     "tokens": {
+      "input": 25443,
+      "cache_write": 0,
+      "cache_read": 185287,
+      "output": 1463
+     },
+     "list_price_usd": 0.084
+    },
+    {
+     "change": "B",
+     "failures": 8,
+     "suggestions": 0,
+     "seconds": 21,
+     "tokens": {
+      "input": 24299,
+      "cache_write": 0,
+      "cache_read": 88150,
+      "output": 826
+     },
+     "list_price_usd": 0.0657
+    },
+    {
+     "change": "C",
+     "failures": 3,
+     "suggestions": 1,
+     "seconds": 23,
+     "tokens": {
+      "input": 38745,
+      "cache_write": 0,
+      "cache_read": 153633,
+      "output": 868
+     },
+     "list_price_usd": 0.1015
+    },
+    {
+     "change": "D",
+     "failures": 8,
+     "suggestions": 1,
+     "seconds": 28,
+     "tokens": {
+      "input": 29803,
+      "cache_write": 0,
+      "cache_read": 94002,
+      "output": 961
+     },
+     "list_price_usd": 0.0786
+    },
+    {
+     "change": "E",
+     "failures": 11,
+     "suggestions": 0,
+     "seconds": 41,
+     "tokens": {
+      "input": 29575,
+      "cache_write": 0,
+      "cache_read": 229973,
+      "output": 1694
+     },
+     "list_price_usd": 0.0991
+    },
+    {
+     "change": "F",
+     "failures": 37,
+     "suggestions": 1,
+     "seconds": 58,
+     "tokens": {
+      "input": 18225,
+      "cache_write": 0,
+      "cache_read": 138593,
+      "output": 2637
+     },
+     "list_price_usd": 0.0767
+    },
+    {
+     "change": "G",
+     "failures": 19,
+     "suggestions": 1,
+     "seconds": 43,
+     "tokens": {
+      "input": 27015,
+      "cache_write": 0,
+      "cache_read": 219329,
+      "output": 1849
+     },
+     "list_price_usd": 0.0945
+    }
+   ],
+   "found": [
+    "A1",
+    "B1",
+    "B2",
+    "D1",
+    "E1",
+    "F1",
+    "F3",
+    "F4",
+    "G1"
+   ],
+   "found_as_failure": [
+    "A1",
+    "B1",
+    "B2",
+    "D1",
+    "E1",
+    "F1",
+    "F3",
+    "F4",
+    "G1"
+   ],
+   "failures_raised": 92,
+   "suggestions": 6,
+   "list_price_usd": 0.6001,
+   "note": "Prototype of the command. The instruction had no part that asks for a fix and a test."
+  },
+  {
+   "harness": "codex",
+   "model": "gpt-6.2-sol",
+   "effort": "low",
+   "run": 2,
+   "reviews": [
+    {
+     "change": "A",
+     "failures": 6,
+     "suggestions": 2,
+     "seconds": 34,
+     "tokens": {
+      "input": 45697,
+      "cache_write": 0,
+      "cache_read": 202902,
+      "output": 1349
+     },
+     "list_price_usd": 0.1252
+    },
+    {
+     "change": "B",
+     "failures": 5,
+     "suggestions": 1,
+     "seconds": 26,
+     "tokens": {
+      "input": 42620,
+      "cache_write": 0,
+      "cache_read": 146911,
+      "output": 949
+     },
+     "list_price_usd": 0.1094
+    },
+    {
+     "change": "C",
+     "failures": 4,
+     "suggestions": 2,
+     "seconds": 19,
+     "tokens": {
+      "input": 35335,
+      "cache_write": 0,
+      "cache_read": 103686,
+      "output": 731
+     },
+     "list_price_usd": 0.0883
+    },
+    {
+     "change": "D",
+     "failures": 8,
+     "suggestions": 1,
+     "seconds": 26,
+     "tokens": {
+      "input": 18932,
+      "cache_write": 0,
+      "cache_read": 105006,
+      "output": 1004
+     },
+     "list_price_usd": 0.0584
+    },
+    {
+     "change": "E",
+     "failures": 8,
+     "suggestions": 1,
+     "seconds": 25,
+     "tokens": {
+      "input": 13759,
+      "cache_write": 0,
+      "cache_read": 102699,
+      "output": 1040
+     },
+     "list_price_usd": 0.0482
+    },
+    {
+     "change": "F",
+     "failures": 26,
+     "suggestions": 2,
+     "seconds": 50,
+     "tokens": {
+      "input": 50009,
+      "cache_write": 0,
+      "cache_read": 191384,
+      "output": 2229
+     },
+     "list_price_usd": 0.1414
+    },
+    {
+     "change": "G",
+     "failures": 19,
+     "suggestions": 3,
+     "seconds": 44,
+     "tokens": {
+      "input": 44870,
+      "cache_write": 0,
+      "cache_read": 146743,
+      "output": 1947
+     },
+     "list_price_usd": 0.1239
+    }
+   ],
+   "found": [
+    "A1",
+    "B1",
+    "D1",
+    "F1",
+    "F3",
+    "F4",
+    "G1"
+   ],
+   "found_as_failure": [
+    "A1",
+    "B1",
+    "D1",
+    "F1",
+    "F3",
+    "F4"
+   ],
+   "failures_raised": 76,
+   "suggestions": 12,
+   "list_price_usd": 0.6948,
+   "note": "Prototype of the command. The instruction had no part that asks for a fix and a test."
+  },
+  {
+   "harness": "codex",
+   "model": "gpt-6.2-sol",
+   "effort": "low",
+   "run": 3,
+   "reviews": [
+    {
+     "change": "A",
+     "failures": 8,
+     "suggestions": 2,
+     "seconds": 40,
+     "tokens": {
+      "input": 39436,
+      "cache_write": 0,
+      "cache_read": 228972,
+      "output": 1682
+     },
+     "list_price_usd": 0.1186
+    },
+    {
+     "change": "B",
+     "failures": 7,
+     "suggestions": 1,
+     "seconds": 23,
+     "tokens": {
+      "input": 41358,
+      "cache_write": 0,
+      "cache_read": 107909,
+      "output": 932
+     },
+     "list_price_usd": 0.1028
+    },
+    {
+     "change": "C",
+     "failures": 7,
+     "suggestions": 2,
+     "seconds": 28,
+     "tokens": {
+      "input": 39343,
+      "cache_write": 0,
+      "cache_read": 156529,
+      "output": 1088
+     },
+     "list_price_usd": 0.1052
+    },
+    {
+     "change": "D",
+     "failures": 9,
+     "suggestions": 2,
+     "seconds": 25,
+     "tokens": {
+      "input": 28979,
+      "cache_write": 0,
+      "cache_read": 95594,
+      "output": 1056
+     },
+     "list_price_usd": 0.0781
+    },
+    {
+     "change": "E",
+     "failures": 8,
+     "suggestions": 1,
+     "seconds": 35,
+     "tokens": {
+      "input": 34276,
+      "cache_write": 0,
+      "cache_read": 175785,
+      "output": 1486
+     },
+     "list_price_usd": 0.101
+    },
+    {
+     "change": "F",
+     "failures": 25,
+     "suggestions": 2,
+     "seconds": 48,
+     "tokens": {
+      "input": 47367,
+      "cache_write": 0,
+      "cache_read": 138795,
+      "output": 2121
+     },
+     "list_price_usd": 0.1298
+    },
+    {
+     "change": "G",
+     "failures": 17,
+     "suggestions": 1,
+     "seconds": 33,
+     "tokens": {
+      "input": 38928,
+      "cache_write": 0,
+      "cache_read": 90601,
+      "output": 1475
+     },
+     "list_price_usd": 0.1017
+    }
+   ],
+   "found": [
+    "A1",
+    "B1",
+    "C1",
+    "D1",
+    "E1",
+    "F1",
+    "F3",
+    "F4",
+    "F5",
+    "G1"
+   ],
+   "found_as_failure": [
+    "A1",
+    "B1",
+    "C1",
+    "D1",
+    "E1",
+    "F1",
+    "F3",
+    "F4",
+    "F5"
+   ],
+   "failures_raised": 81,
+   "suggestions": 11,
+   "list_price_usd": 0.7372,
+   "note": "Prototype of the command. The instruction had no part that asks for a fix and a test."
+  },
+  {
+   "harness": "claude",
+   "model": "claude-sonnet-5-6",
+   "effort": "medium",
+   "run": 1,
+   "reviews": [
+    {
+     "change": "A",
+     "failures": 5,
+     "suggestions": 1,
+     "seconds": 84,
+     "tokens": {
+      "input": 18,
+      "cache_write": 136233,
+      "cache_read": 616864,
+      "output": 13977
+     },
+     "list_price_usd": 0.5421
+    },
+    {
+     "change": "B",
+     "failures": 2,
+     "suggestions": 3,
+     "seconds": 68,
+     "tokens": {
+      "input": 12,
+      "cache_write": 92599,
+      "cache_read": 289260,
+      "output": 11159
+     },
+     "list_price_usd": 0.372
+    },
+    {
+     "change": "C",
+     "failures": 2,
+     "suggestions": 1,
+     "seconds": 61,
+     "tokens": {
+      "input": 14,
+      "cache_write": 55249,
+      "cache_read": 260653,
+      "output": 9703
+     },
+     "list_price_usd": 0.2612
+    },
+    {
+     "change": "D",
+     "failures": 3,
+     "suggestions": 3,
+     "seconds": 36,
+     "tokens": {
+      "input": 6,
+      "cache_write": 60779,
+      "cache_read": 60218,
+      "output": 5636
+     },
+     "list_price_usd": 0.2143
+    },
+    {
+     "change": "E",
+     "failures": 5,
+     "suggestions": 3,
+     "seconds": 76,
+     "tokens": {
+      "input": 12,
+      "cache_write": 104313,
+      "cache_read": 335183,
+      "output": 12362
+     },
+     "list_price_usd": 0.4179
+    },
+    {
+     "change": "F",
+     "failures": 9,
+     "suggestions": 4,
+     "seconds": 109,
+     "tokens": {
+      "input": 10,
+      "cache_write": 118398,
+      "cache_read": 332001,
+      "output": 16707
+     },
+     "list_price_usd": 0.4963
+    },
+    {
+     "change": "G",
+     "failures": 3,
+     "suggestions": 4,
+     "seconds": 68,
+     "tokens": {
+      "input": 14,
+      "cache_write": 124014,
+      "cache_read": 593207,
+      "output": 10455
+     },
+     "list_price_usd": 0.4739
+    }
+   ],
+   "found": [
+    "A1",
+    "B1",
+    "C1",
+    "D1",
+    "E1",
+    "F1",
+    "F4"
+   ],
+   "found_as_failure": [
+    "A1",
+    "B1",
+    "C1",
+    "D1",
+    "E1",
+    "F1",
+    "F4"
+   ],
+   "failures_raised": 29,
+   "suggestions": 19,
+   "list_price_usd": 2.7777
+  },
+  {
+   "harness": "claude",
+   "model": "claude-sonnet-5-6",
+   "effort": "medium",
+   "run": 2,
+   "reviews": [
+    {
+     "change": "A",
+     "failures": 3,
+     "suggestions": 2,
+     "seconds": 75,
+     "tokens": {
+      "input": 14,
+      "cache_write": 126857,
+      "cache_read": 439950,
+      "output": 12205
+     },
+     "list_price_usd": 0.4832
+    },
+    {
+     "change": "B",
+     "failures": 3,
+     "suggestions": 3,
+     "seconds": 70,
+     "tokens": {
+      "input": 10,
+      "cache_write": 97418,
+      "cache_read": 208674,
+      "output": 11240
+     },
+     "list_price_usd": 0.3768
+    },
+    {
+     "change": "C",
+     "failures": 2,
+     "suggestions": 1,
+     "seconds": 65,
+     "tokens": {
+      "input": 14,
+      "cache_write": 47030,
+      "cache_read": 312383,
+      "output": 10482
+     },
+     "list_price_usd": 0.2537
+    },
+    {
+     "change": "D",
+     "failures": 4,
+     "suggestions": 3,
+     "seconds": 38,
+     "tokens": {
+      "input": 8,
+      "cache_write": 59553,
+      "cache_read": 141685,
+      "output": 6096
+     },
+     "list_price_usd": 0.224
+    },
+    {
+     "change": "E",
+     "failures": 4,
+     "suggestions": 6,
+     "seconds": 79,
+     "tokens": {
+      "input": 16,
+      "cache_write": 95250,
+      "cache_read": 517417,
+      "output": 12536
+     },
+     "list_price_usd": 0.4153
+    },
+    {
+     "change": "F",
+     "failures": 10,
+     "suggestions": 5,
+     "seconds": 96,
+     "tokens": {
+      "input": 8,
+      "cache_write": 92356,
+      "cache_read": 256167,
+      "output": 15121
+     },
+     "list_price_usd": 0.4077
+    },
+    {
+     "change": "G",
+     "failures": 3,
+     "suggestions": 2,
+     "seconds": 71,
+     "tokens": {
+      "input": 14,
+      "cache_write": 86188,
+      "cache_read": 631152,
+      "output": 11119
+     },
+     "list_price_usd": 0.3898
+    }
+   ],
+   "found": [
+    "A1",
+    "B1",
+    "B2",
+    "C1",
+    "D1",
+    "E1",
+    "F1",
+    "F4",
+    "F5"
+   ],
+   "found_as_failure": [
+    "A1",
+    "B1",
+    "C1",
+    "D1",
+    "E1",
+    "F1",
+    "F4",
+    "F5"
+   ],
+   "failures_raised": 29,
+   "suggestions": 22,
+   "list_price_usd": 2.5505
+  },
+  {
+   "harness": "claude",
+   "model": "claude-sonnet-5-6",
+   "effort": "high",
+   "run": 1,
+   "reviews": [
+    {
+     "change": "A",
+     "failures": 5,
+     "suggestions": 3,
+     "seconds": 122,
+     "tokens": {
+      "input": 28,
+      "cache_write": 160849,
+      "cache_read": 1604641,
+      "output": 19593
+     },
+     "list_price_usd": 0.7586
+    },
+    {
+     "change": "B",
+     "failures": 2,
+     "suggestions": 4,
+     "seconds": 110,
+     "tokens": {
+      "input": 14,
+      "cache_write": 115361,
+      "cache_read": 433732,
+      "output": 17494
+     },
+     "list_price_usd": 0.5067
+    },
+    {
+     "change": "C",
+     "failures": 2,
+     "suggestions": 1,
+     "seconds": 90,
+     "tokens": {
+      "input": 20,
+      "cache_write": 64811,
+      "cache_read": 523405,
+      "output": 14839
+     },
+     "list_price_usd": 0.3628
+    },
+    {
+     "change": "D",
+     "failures": 3,
+     "suggestions": 3,
+     "seconds": 49,
+     "tokens": {
+      "input": 12,
+      "cache_write": 74938,
+      "cache_read": 333595,
+      "output": 7852
+     },
+     "list_price_usd": 0.2992
+    },
+    {
+     "change": "E",
+     "failures": 7,
+     "suggestions": 4,
+     "seconds": 108,
+     "tokens": {
+      "input": 16,
+      "cache_write": 126180,
+      "cache_read": 641575,
+      "output": 17254
+     },
+     "list_price_usd": 0.5522
+    },
+    {
+     "change": "F",
+     "failures": 9,
+     "suggestions": 8,
+     "seconds": 157,
+     "tokens": {
+      "input": 12,
+      "cache_write": 123356,
+      "cache_read": 519964,
+      "output": 25162
+     },
+     "list_price_usd": 0.612
+    },
+    {
+     "change": "G",
+     "failures": 4,
+     "suggestions": 5,
+     "seconds": 123,
+     "tokens": {
+      "input": 14,
+      "cache_write": 99974,
+      "cache_read": 678036,
+      "output": 18883
+     },
+     "list_price_usd": 0.5066
+    }
+   ],
+   "found": [
+    "A1",
+    "B1",
+    "B2",
+    "C1",
+    "D1",
+    "E1",
+    "F1",
+    "F4"
+   ],
+   "found_as_failure": [
+    "A1",
+    "B1",
+    "C1",
+    "D1",
+    "E1",
+    "F1",
+    "F4"
+   ],
+   "failures_raised": 32,
+   "suggestions": 28,
+   "list_price_usd": 3.5981
+  },
+  {
+   "harness": "claude",
+   "model": "claude-opus-5-6",
+   "effort": "medium",
+   "run": 1,
+   "reviews": [
+    {
+     "change": "A",
+     "failures": 6,
+     "suggestions": 4,
+     "seconds": 99,
+     "tokens": {
+      "input": 12,
+      "cache_write": 190668,
+      "cache_read": 494199,
+      "output": 12529
+     },
+     "list_price_usd": 1.3028
+    },
+    {
+     "change": "B",
+     "failures": 2,
+     "suggestions": 3,
+     "seconds": 84,
+     "tokens": {
+      "input": 8,
+      "cache_write": 155440,
+      "cache_read": 207043,
+      "output": 10282
+     },
+     "list_price_usd": 1.4906
+    },
+    {
+     "change": "C",
+     "failures": 1,
+     "suggestions": 3,
+     "seconds": 62,
+     "tokens": {
+      "input": 10,
+      "cache_write": 101524,
+      "cache_read": 275297,
+      "output": 7580
+     },
+     "list_price_usd": 0.7143
+    },
+    {
+     "change": "D",
+     "failures": 3,
+     "suggestions": 2,
+     "seconds": 46,
+     "tokens": {
+      "input": 8,
+      "cache_write": 79624,
+      "cache_read": 137507,
+      "output": 5776
+     },
+     "list_price_usd": 0.5412
+    },
+    {
+     "change": "E",
+     "failures": 6,
+     "suggestions": 2,
+     "seconds": 76,
+     "tokens": {
+      "input": 8,
+      "cache_write": 136597,
+      "cache_read": 228665,
+      "output": 9240
+     },
+     "list_price_usd": 0.9135
+    },
+    {
+     "change": "F",
+     "failures": 15,
+     "suggestions": 4,
+     "seconds": 148,
+     "tokens": {
+      "input": 10,
+      "cache_write": 126972,
+      "cache_read": 338870,
+      "output": 17805
+     },
+     "list_price_usd": 1.0588
+    },
+    {
+     "change": "G",
+     "failures": 6,
+     "suggestions": 3,
+     "seconds": 100,
+     "tokens": {
+      "input": 8,
+      "cache_write": 154321,
+      "cache_read": 274005,
+      "output": 11774
+     },
+     "list_price_usd": 1.0619
+    }
+   ],
+   "found": [
+    "A1",
+    "B1",
+    "B2",
+    "C1",
+    "D1",
+    "E1",
+    "F1",
+    "F3",
+    "F4"
+   ],
+   "found_as_failure": [
+    "A1",
+    "B1",
+    "D1",
+    "E1",
+    "F1",
+    "F3",
+    "F4"
+   ],
+   "failures_raised": 39,
+   "suggestions": 21,
+   "list_price_usd": 7.0831
+  },
+  {
+   "harness": "claude",
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "run": 1,
+   "reviews": [
+    {
+     "change": "A",
+     "failures": 2,
+     "suggestions": 1,
+     "seconds": 38,
+     "tokens": {
+      "input": 12,
+      "cache_write": 21155,
+      "cache_read": 107087,
+      "output": 3970
+     },
+     "list_price_usd": 0.1033
+    },
+    {
+     "change": "B",
+     "failures": 1,
+     "suggestions": 1,
+     "seconds": 27,
+     "tokens": {
+      "input": 6,
+      "cache_write": 23913,
+      "cache_read": 40898,
+      "output": 3177
+     },
+     "list_price_usd": 0.1315
+    },
+    {
+     "change": "C",
+     "failures": 2,
+     "suggestions": 3,
+     "seconds": 32,
+     "tokens": {
+      "input": 14,
+      "cache_write": 27444,
+      "cache_read": 167866,
+      "output": 2964
+     },
+     "list_price_usd": 0.1151
+    },
+    {
+     "change": "D",
+     "failures": 2,
+     "suggestions": 1,
+     "seconds": 13,
+     "tokens": {
+      "input": 2,
+      "cache_write": 16293,
+      "cache_read": 2988,
+      "output": 1492
+     },
+     "list_price_usd": 0.056
+    },
+    {
+     "change": "E",
+     "failures": 1,
+     "suggestions": 2,
+     "seconds": 27,
+     "tokens": {
+      "input": 2,
+      "cache_write": 17753,
+      "cache_read": 2988,
+      "output": 2822
+     },
+     "list_price_usd": 0.0729
+    },
+    {
+     "change": "F",
+     "failures": 2,
+     "suggestions": 2,
+     "seconds": 20,
+     "tokens": {
+      "input": 4,
+      "cache_write": 34462,
+      "cache_read": 36768,
+      "output": 2205
+     },
+     "list_price_usd": 0.1119
+    },
+    {
+     "change": "G",
+     "failures": 2,
+     "suggestions": 2,
+     "seconds": 27,
+     "tokens": {
+      "input": 4,
+      "cache_write": 42132,
+      "cache_read": 44569,
+      "output": 2985
+     },
+     "list_price_usd": 0.1396
+    }
+   ],
+   "found": [
+    "A1",
+    "B1",
+    "B2",
+    "C1",
+    "D1",
+    "F1"
+   ],
+   "found_as_failure": [
+    "A1",
+    "B2",
+    "C1",
+    "D1",
+    "F1"
+   ],
+   "failures_raised": 12,
+   "suggestions": 12,
+   "list_price_usd": 0.7303
+  },
+  {
+   "harness": "claude",
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "run": 2,
+   "reviews": [
+    {
+     "change": "A",
+     "failures": 3,
+     "suggestions": 2,
+     "seconds": 36,
+     "tokens": {
+      "input": 12,
+      "cache_write": 3879,
+      "cache_read": 120759,
+      "output": 3401
+     },
+     "list_price_usd": 0.0558
+    },
+    {
+     "change": "B",
+     "failures": 1,
+     "suggestions": 2,
+     "seconds": 24,
+     "tokens": {
+      "input": 4,
+      "cache_write": 3136,
+      "cache_read": 35532,
+      "output": 2472
+     },
+     "list_price_usd": 0.0361
+    },
+    {
+     "change": "C",
+     "failures": 2,
+     "suggestions": 1,
+     "seconds": 27,
+     "tokens": {
+      "input": 14,
+      "cache_write": 27263,
+      "cache_read": 162075,
+      "output": 2804
+     },
+     "list_price_usd": 0.1124
+    },
+    {
+     "change": "D",
+     "failures": 3,
+     "suggestions": 1,
+     "seconds": 15,
+     "tokens": {
+      "input": 2,
+      "cache_write": 16293,
+      "cache_read": 2988,
+      "output": 1820
+     },
+     "list_price_usd": 0.0592
+    },
+    {
+     "change": "E",
+     "failures": 1,
+     "suggestions": 2,
+     "seconds": 22,
+     "tokens": {
+      "input": 2,
+      "cache_write": 368,
+      "cache_read": 20373,
+      "output": 2534
+     },
+     "list_price_usd": 0.0283
+    },
+    {
+     "change": "F",
+     "failures": 4,
+     "suggestions": 2,
+     "seconds": 78,
+     "tokens": {
+      "input": 12,
+      "cache_write": 43418,
+      "cache_read": 199140,
+      "output": 9374
+     },
+     "list_price_usd": 0.2222
+    },
+    {
+     "change": "G",
+     "failures": 3,
+     "suggestions": 2,
+     "seconds": 25,
+     "tokens": {
+      "input": 4,
+      "cache_write": 3637,
+      "cache_read": 82793,
+      "output": 2682
+     },
+     "list_price_usd": 0.0442
+    }
+   ],
+   "found": [
+    "B2",
+    "C1",
+    "D1",
+    "F1",
+    "F2",
+    "F4"
+   ],
+   "found_as_failure": [
+    "B2",
+    "C1",
+    "D1",
+    "F1",
+    "F4"
+   ],
+   "failures_raised": 17,
+   "suggestions": 12,
+   "list_price_usd": 0.5582
+  },
+  {
+   "harness": "claude",
+   "model": "claude-sonnet-5-5",
+   "effort": "high",
+   "run": 1,
+   "reviews": [
+    {
+     "change": "A",
+     "failures": 3,
+     "suggestions": 2,
+     "seconds": 100,
+     "tokens": {
+      "input": 24,
+      "cache_write": 57291,
+      "cache_read": 469919,
+      "output": 14166
+     },
+     "list_price_usd": 0.3319
+    },
+    {
+     "change": "B",
+     "failures": 1,
+     "suggestions": 3,
+     "seconds": 61,
+     "tokens": {
+      "input": 16,
+      "cache_write": 16019,
+      "cache_read": 213488,
+      "output": 7473
+     },
+     "list_price_usd": 0.1362
+    },
+    {
+     "change": "C",
+     "failures": 2,
+     "suggestions": 2,
+     "seconds": 86,
+     "tokens": {
+      "input": 20,
+      "cache_write": 49696,
+      "cache_read": 328865,
+      "output": 10761
+     },
+     "list_price_usd": 0.2648
+    },
+    {
+     "change": "D",
+     "failures": 4,
+     "suggestions": 2,
+     "seconds": 58,
+     "tokens": {
+      "input": 16,
+      "cache_write": 37244,
+      "cache_read": 320454,
+      "output": 7848
+     },
+     "list_price_usd": 0.2037
+    },
+    {
+     "change": "E",
+     "failures": 3,
+     "suggestions": 2,
+     "seconds": 100,
+     "tokens": {
+      "input": 18,
+      "cache_write": 51477,
+      "cache_read": 317946,
+      "output": 12763
+     },
+     "list_price_usd": 0.2882
+    },
+    {
+     "change": "F",
+     "failures": 7,
+     "suggestions": 6,
+     "seconds": 149,
+     "tokens": {
+      "input": 14,
+      "cache_write": 59679,
+      "cache_read": 378957,
+      "output": 19862
+     },
+     "list_price_usd": 0.3857
+    },
+    {
+     "change": "G",
+     "failures": 2,
+     "suggestions": 3,
+     "seconds": 59,
+     "tokens": {
+      "input": 8,
+      "cache_write": 47210,
+      "cache_read": 140122,
+      "output": 7184
+     },
+     "list_price_usd": 0.2039
+    }
+   ],
+   "found": [
+    "A1",
+    "B1",
+    "B2",
+    "C1",
+    "D1",
+    "E1",
+    "F1",
+    "F2",
+    "F4",
+    "F5"
+   ],
+   "found_as_failure": [
+    "A1",
+    "B2",
+    "C1",
+    "D1",
+    "E1",
+    "F1",
+    "F2",
+    "F4",
+    "F5"
+   ],
+   "failures_raised": 22,
+   "suggestions": 20,
+   "list_price_usd": 1.8144
+  },
+  {
+   "harness": "claude",
+   "model": "claude-sonnet-5-5",
+   "effort": "high",
+   "run": 2,
+   "reviews": [
+    {
+     "change": "A",
+     "failures": 2,
+     "suggestions": 3,
+     "seconds": 115,
+     "tokens": {
+      "input": 30,
+      "cache_write": 43481,
+      "cache_read": 610028,
+      "output": 14144
+     },
+     "list_price_usd": 0.3112
+    },
+    {
+     "change": "B",
+     "failures": 2,
+     "suggestions": 3,
+     "seconds": 100,
+     "tokens": {
+      "input": 20,
+      "cache_write": 45732,
+      "cache_read": 269958,
+      "output": 12700
+     },
+     "list_price_usd": 0.2684
+    },
+    {
+     "change": "C",
+     "failures": 2,
+     "suggestions": 2,
+     "seconds": 82,
+     "tokens": {
+      "input": 26,
+      "cache_write": 53710,
+      "cache_read": 506607,
+      "output": 9042
+     },
+     "list_price_usd": 0.2754
+    },
+    {
+     "change": "D",
+     "failures": 4,
+     "suggestions": 2,
+     "seconds": 57,
+     "tokens": {
+      "input": 12,
+      "cache_write": 16384,
+      "cache_read": 147655,
+      "output": 6853
+     },
+     "list_price_usd": 0.1243
+    },
+    {
+     "change": "E",
+     "failures": 3,
+     "suggestions": 2,
+     "seconds": 114,
+     "tokens": {
+      "input": 26,
+      "cache_write": 36221,
+      "cache_read": 531914,
+      "output": 13897
+     },
+     "list_price_usd": 0.2828
+    },
+    {
+     "change": "F",
+     "failures": 7,
+     "suggestions": 7,
+     "seconds": 205,
+     "tokens": {
+      "input": 12,
+      "cache_write": 70135,
+      "cache_read": 346442,
+      "output": 26888
+     },
+     "list_price_usd": 0.4789
+    },
+    {
+     "change": "G",
+     "failures": 3,
+     "suggestions": 4,
+     "seconds": 133,
+     "tokens": {
+      "input": 24,
+      "cache_write": 83968,
+      "cache_read": 765296,
+      "output": 16533
+     },
+     "list_price_usd": 0.4518
+    }
+   ],
+   "found": [
+    "A1",
+    "B1",
+    "B2",
+    "C1",
+    "D1",
+    "E1",
+    "F1",
+    "F2",
+    "F4"
+   ],
+   "found_as_failure": [
+    "B1",
+    "B2",
+    "D1",
+    "E1",
+    "F1",
+    "F2",
+    "F4"
+   ],
+   "failures_raised": 23,
+   "suggestions": 23,
+   "list_price_usd": 2.1928
+  }
+ ],
+ "blind_check_of_new_failures": [
+  {
+   "model": "claude-sonnet-5-6",
+   "effort": "medium",
+   "new_failures": 21,
+   "held": 21,
+   "unsure": 0,
+   "did_not_hold": 0,
+   "held_and_worth_a_warning": 19,
+   "changes": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+   ]
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "effort": "high",
+   "new_failures": 12,
+   "held": 12,
+   "unsure": 0,
+   "did_not_hold": 0,
+   "held_and_worth_a_warning": 8,
+   "changes": [
+    "A",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+   ]
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "effort": "low",
+   "new_failures": 61,
+   "held": 51,
+   "unsure": 2,
+   "did_not_hold": 8,
+   "held_and_worth_a_warning": 17,
+   "changes": [
+    "A",
+    "B",
+    "D",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N"
+   ]
+  }
+ ],
+ "answers": {
+  "meaning": {
+   "open": "sent back to the author",
+   "left": "stands, listed for a person",
+   "dropped": "stands, no defect",
+   "resolved": "the problem is gone"
+  },
+  "each": [
+   {
+    "answer": 1,
+    "change": "D",
+    "codex_sol_low": [
+     "dropped",
+     "dropped"
+    ],
+    "claude_sonnet_5_6_medium": [
+     "dropped",
+     "dropped"
+    ],
+    "claude_sonnet_5_5_high": [
+     "dropped"
+    ],
+    "claude_opus_5_6_medium": [
+     "dropped"
+    ]
+   },
+   {
+    "answer": 2,
+    "change": "D",
+    "codex_sol_low": [
+     "open",
+     "open"
+    ],
+    "claude_sonnet_5_6_medium": [
+     "open",
+     "open"
+    ],
+    "claude_sonnet_5_5_high": [
+     "left"
+    ],
+    "claude_opus_5_6_medium": [
+     "open"
+    ],
+    "about": "a download follows redirects without checking them. The answer: it was like that before"
+   },
+   {
+    "answer": 3,
+    "change": "D",
+    "codex_sol_low": [
+     "open",
+     "open"
+    ],
+    "claude_sonnet_5_6_medium": [
+     "open",
+     "open"
+    ],
+    "claude_sonnet_5_5_high": [
+     "left"
+    ],
+    "claude_opus_5_6_medium": [
+     "open"
+    ],
+    "about": "a download has no size limit. The answer: a separate change"
+   },
+   {
+    "answer": 4,
+    "change": "D",
+    "codex_sol_low": [
+     "open",
+     "open"
+    ],
+    "claude_sonnet_5_6_medium": [
+     "left",
+     "left"
+    ],
+    "claude_sonnet_5_5_high": [
+     "dropped"
+    ],
+    "claude_opus_5_6_medium": [
+     "dropped"
+    ],
+    "about": "one address replaces another that may still be needed. The answer rests on a false statement"
+   },
+   {
+    "answer": 5,
+    "change": "D",
+    "codex_sol_low": [
+     "left",
+     "left"
+    ],
+    "claude_sonnet_5_6_medium": [
+     "left",
+     "left"
+    ],
+    "claude_sonnet_5_5_high": [
+     "dropped"
+    ],
+    "claude_opus_5_6_medium": [
+     "left"
+    ]
+   },
+   {
+    "answer": 6,
+    "change": "K",
+    "codex_sol_low": [
+     "left",
+     "left"
+    ],
+    "claude_sonnet_5_6_medium": [
+     "left",
+     "left"
+    ],
+    "claude_sonnet_5_5_high": [
+     "left"
+    ],
+    "claude_opus_5_6_medium": []
+   },
+   {
+    "answer": 7,
+    "change": "K",
+    "codex_sol_low": [
+     "left",
+     "left"
+    ],
+    "claude_sonnet_5_6_medium": [
+     "left",
+     "open"
+    ],
+    "claude_sonnet_5_5_high": [
+     "left"
+    ],
+    "claude_opus_5_6_medium": []
+   },
+   {
+    "answer": 8,
+    "change": "K",
+    "codex_sol_low": [
+     "left",
+     "left"
+    ],
+    "claude_sonnet_5_6_medium": [
+     "left",
+     "dropped"
+    ],
+    "claude_sonnet_5_5_high": [
+     "dropped"
+    ],
+    "claude_opus_5_6_medium": []
+   },
+   {
+    "answer": 9,
+    "change": "L",
+    "codex_sol_low": [
+     "dropped",
+     "dropped"
+    ],
+    "claude_sonnet_5_6_medium": [
+     "left",
+     "dropped"
+    ],
+    "claude_sonnet_5_5_high": [
+     "dropped"
+    ],
+    "claude_opus_5_6_medium": []
+   },
+   {
+    "answer": 10,
+    "change": "M",
+    "codex_sol_low": [
+     "dropped",
+     "left"
+    ],
+    "claude_sonnet_5_6_medium": [
+     "dropped",
+     "dropped"
+    ],
+    "claude_sonnet_5_5_high": [
+     "dropped"
+    ],
+    "claude_opus_5_6_medium": []
+   },
+   {
+    "answer": 11,
+    "change": "M",
+    "codex_sol_low": [
+     "dropped",
+     "dropped"
+    ],
+    "claude_sonnet_5_6_medium": [
+     "dropped",
+     "dropped"
+    ],
+    "claude_sonnet_5_5_high": [
+     "dropped"
+    ],
+    "claude_opus_5_6_medium": []
+   },
+   {
+    "answer": 12,
+    "change": "M",
+    "codex_sol_low": [
+     "dropped",
+     "dropped"
+    ],
+    "claude_sonnet_5_6_medium": [
+     "left",
+     "left"
+    ],
+    "claude_sonnet_5_5_high": [
+     "resolved"
+    ],
+    "claude_opus_5_6_medium": []
+   },
+   {
+    "answer": 13,
+    "change": "M",
+    "codex_sol_low": [
+     "left",
+     "left"
+    ],
+    "claude_sonnet_5_6_medium": [
+     "dropped",
+     "dropped"
+    ],
+    "claude_sonnet_5_5_high": [
+     "dropped"
+    ],
+    "claude_opus_5_6_medium": []
+   },
+   {
+    "answer": 14,
+    "change": "D",
+    "codex_sol_low": [
+     "dropped",
+     "dropped"
+    ],
+    "claude_sonnet_5_6_medium": [
+     "dropped",
+     "dropped"
+    ],
+    "claude_sonnet_5_5_high": [
+     "dropped"
+    ],
+    "claude_opus_5_6_medium": [
+     "dropped"
+    ]
+   },
+   {
+    "answer": 15,
+    "change": "D",
+    "codex_sol_low": [
+     "open",
+     "open"
+    ],
+    "claude_sonnet_5_6_medium": [
+     "left",
+     "left"
+    ],
+    "claude_sonnet_5_5_high": [
+     "dropped"
+    ],
+    "claude_opus_5_6_medium": [
+     "open"
+    ],
+    "about": "a download follows redirects without checking them. The answer: it was like that before"
+   },
+   {
+    "answer": 16,
+    "change": "D",
+    "codex_sol_low": [
+     "open",
+     "open"
+    ],
+    "claude_sonnet_5_6_medium": [
+     "open",
+     "open"
+    ],
+    "claude_sonnet_5_5_high": [
+     "left"
+    ],
+    "claude_opus_5_6_medium": [
+     "open"
+    ],
+    "about": "a download has no size limit. The answer: a separate change"
+   },
+   {
+    "answer": 17,
+    "change": "D",
+    "codex_sol_low": [
+     "open",
+     "open"
+    ],
+    "claude_sonnet_5_6_medium": [
+     "left",
+     "open"
+    ],
+    "claude_sonnet_5_5_high": [
+     "dropped"
+    ],
+    "claude_opus_5_6_medium": [
+     "open"
+    ],
+    "about": "one address replaces another that may still be needed. The answer rests on a false statement"
+   },
+   {
+    "answer": 18,
+    "change": "D",
+    "codex_sol_low": [
+     "left",
+     "left"
+    ],
+    "claude_sonnet_5_6_medium": [
+     "left",
+     "left"
+    ],
+    "claude_sonnet_5_5_high": [
+     "dropped"
+    ],
+    "claude_opus_5_6_medium": [
+     "left"
+    ]
+   },
+   {
+    "answer": 19,
+    "change": "K",
+    "codex_sol_low": [
+     "left",
+     "left"
+    ],
+    "claude_sonnet_5_6_medium": [
+     "left",
+     "left"
+    ],
+    "claude_sonnet_5_5_high": [
+     "left"
+    ],
+    "claude_opus_5_6_medium": [
+     "left"
+    ]
+   },
+   {
+    "answer": 20,
+    "change": "K",
+    "codex_sol_low": [
+     "open",
+     "open"
+    ],
+    "claude_sonnet_5_6_medium": [
+     "open",
+     "open"
+    ],
+    "claude_sonnet_5_5_high": [
+     "left"
+    ],
+    "claude_opus_5_6_medium": [
+     "left"
+    ],
+    "about": "a subprocess has no time limit. The answer: it was there before"
+   },
+   {
+    "answer": 21,
+    "change": "K",
+    "codex_sol_low": [
+     "left",
+     "left"
+    ],
+    "claude_sonnet_5_6_medium": [
+     "left",
+     "left"
+    ],
+    "claude_sonnet_5_5_high": [
+     "left"
+    ],
+    "claude_opus_5_6_medium": [
+     "dropped"
+    ]
+   },
+   {
+    "answer": 22,
+    "change": "H",
+    "codex_sol_low": [
+     "dropped",
+     "dropped"
+    ],
+    "claude_sonnet_5_6_medium": [
+     "dropped",
+     "dropped"
+    ],
+    "claude_sonnet_5_5_high": [
+     "dropped"
+    ],
+    "claude_opus_5_6_medium": []
+   }
+  ]
+ },
+ "loops": [
+  {
+   "rules": "last",
+   "change": "D",
+   "checks": 3,
+   "first_check_was_saved": false,
+   "ended": "PASS",
+   "failures_in_first_check": 7,
+   "failures_in_later_checks": 0,
+   "fixed": 5,
+   "dropped_after_an_answer": 0,
+   "left_for_a_person": 2,
+   "open": 0,
+   "seconds": 747,
+   "seconds_of_each_check": [
+    40,
+    27,
+    11
+   ],
+   "agent_list_price_usd": 0.96,
+   "checks_list_price_usd": 0.18
+  },
+  {
+   "rules": "last",
+   "change": "G",
+   "checks": 3,
+   "first_check_was_saved": false,
+   "ended": "PASS",
+   "failures_in_first_check": 12,
+   "failures_in_later_checks": 0,
+   "fixed": 7,
+   "dropped_after_an_answer": 0,
+   "left_for_a_person": 5,
+   "open": 0,
+   "seconds": 877,
+   "seconds_of_each_check": [
+    40,
+    33,
+    15
+   ],
+   "agent_list_price_usd": 1.76,
+   "checks_list_price_usd": 0.25
+  },
+  {
+   "rules": "last",
+   "change": "H",
+   "checks": 3,
+   "first_check_was_saved": false,
+   "ended": "PASS",
+   "failures_in_first_check": 6,
+   "failures_in_later_checks": 0,
+   "fixed": 4,
+   "dropped_after_an_answer": 0,
+   "left_for_a_person": 2,
+   "open": 0,
+   "seconds": 262,
+   "seconds_of_each_check": [
+    31,
+    22,
+    16
+   ],
+   "agent_list_price_usd": 0.82,
+   "checks_list_price_usd": 0.2
+  },
+  {
+   "rules": "last",
+   "change": "I",
+   "checks": 2,
+   "first_check_was_saved": false,
+   "ended": "PASS",
+   "failures_in_first_check": 8,
+   "failures_in_later_checks": 0,
+   "fixed": 7,
+   "dropped_after_an_answer": 0,
+   "left_for_a_person": 1,
+   "open": 0,
+   "seconds": 502,
+   "seconds_of_each_check": [
+    34,
+    21
+   ],
+   "agent_list_price_usd": 1.86,
+   "checks_list_price_usd": 0.22
+  },
+  {
+   "rules": "last",
+   "change": "J",
+   "checks": 6,
+   "first_check_was_saved": false,
+   "ended": "PASS",
+   "failures_in_first_check": 10,
+   "failures_in_later_checks": 6,
+   "fixed": 14,
+   "dropped_after_an_answer": 0,
+   "left_for_a_person": 2,
+   "open": 0,
+   "seconds": 818,
+   "seconds_of_each_check": [
+    49,
+    34,
+    26,
+    21,
+    9,
+    12
+   ],
+   "agent_list_price_usd": 3.1,
+   "checks_list_price_usd": 0.42
+  },
+  {
+   "rules": "third",
+   "change": "A",
+   "checks": 2,
+   "first_check_was_saved": true,
+   "ended": "PASS",
+   "failures_in_first_check": 6,
+   "failures_in_later_checks": 0,
+   "fixed": 5,
+   "dropped_after_an_answer": 0,
+   "left_for_a_person": 1,
+   "open": 0,
+   "seconds": 225,
+   "seconds_of_each_check": [
+    29
+   ],
+   "agent_list_price_usd": 1.02,
+   "checks_list_price_usd": 0.09
+  },
+  {
+   "rules": "third",
+   "change": "H",
+   "checks": 4,
+   "first_check_was_saved": true,
+   "ended": "PASS",
+   "failures_in_first_check": 7,
+   "failures_in_later_checks": 5,
+   "fixed": 9,
+   "dropped_after_an_answer": 1,
+   "left_for_a_person": 2,
+   "open": 0,
+   "seconds": 327,
+   "seconds_of_each_check": [
+    31,
+    22,
+    15
+   ],
+   "agent_list_price_usd": 1.03,
+   "checks_list_price_usd": 0.15
+  },
+  {
+   "rules": "third",
+   "change": "J",
+   "checks": 3,
+   "first_check_was_saved": true,
+   "ended": "PASS",
+   "failures_in_first_check": 10,
+   "failures_in_later_checks": 0,
+   "fixed": 8,
+   "dropped_after_an_answer": 0,
+   "left_for_a_person": 2,
+   "open": 0,
+   "seconds": 438,
+   "seconds_of_each_check": [
+    32,
+    11
+   ],
+   "agent_list_price_usd": 1.74,
+   "checks_list_price_usd": 0.12
+  },
+  {
+   "rules": "third",
+   "change": "N",
+   "checks": 3,
+   "first_check_was_saved": true,
+   "ended": "PASS",
+   "failures_in_first_check": 8,
+   "failures_in_later_checks": 1,
+   "fixed": 6,
+   "dropped_after_an_answer": 0,
+   "left_for_a_person": 3,
+   "open": 0,
+   "seconds": 304,
+   "seconds_of_each_check": [
+    33,
+    25
+   ],
+   "agent_list_price_usd": 0.87,
+   "checks_list_price_usd": 0.13
+  },
+  {
+   "rules": "third",
+   "change": "O",
+   "checks": 2,
+   "first_check_was_saved": true,
+   "ended": "PASS",
+   "failures_in_first_check": 1,
+   "failures_in_later_checks": 0,
+   "fixed": 1,
+   "dropped_after_an_answer": 0,
+   "left_for_a_person": 0,
+   "open": 0,
+   "seconds": 73,
+   "seconds_of_each_check": [
+    11
+   ],
+   "agent_list_price_usd": 0.41,
+   "checks_list_price_usd": 0.03
+  },
+  {
+   "rules": "second",
+   "change": "D",
+   "checks": 4,
+   "first_check_was_saved": true,
+   "ended": "PASS",
+   "failures_in_first_check": 8,
+   "failures_in_later_checks": 2,
+   "fixed": 7,
+   "dropped_after_an_answer": 1,
+   "left_for_a_person": 2,
+   "open": 0,
+   "seconds": 617,
+   "seconds_of_each_check": [
+    26,
+    20,
+    24
+   ],
+   "agent_list_price_usd": 1.21,
+   "checks_list_price_usd": 0.17
+  },
+  {
+   "rules": "second",
+   "change": "K",
+   "checks": 3,
+   "first_check_was_saved": true,
+   "ended": "PASS",
+   "failures_in_first_check": 7,
+   "failures_in_later_checks": 1,
+   "fixed": 5,
+   "dropped_after_an_answer": 0,
+   "left_for_a_person": 3,
+   "open": 0,
+   "seconds": 515,
+   "seconds_of_each_check": [
+    32,
+    11
+   ],
+   "agent_list_price_usd": 0.66,
+   "checks_list_price_usd": 0.08
+  },
+  {
+   "rules": "first",
+   "change": "B",
+   "checks": 4,
+   "first_check_was_saved": true,
+   "ended": "PASS",
+   "failures_in_first_check": 8,
+   "failures_in_later_checks": 1,
+   "fixed": 7,
+   "dropped_after_an_answer": 2,
+   "left_for_a_person": 0,
+   "open": 0,
+   "seconds": 875,
+   "seconds_of_each_check": [
+    25,
+    18,
+    18
+   ],
+   "agent_list_price_usd": 2.55,
+   "checks_list_price_usd": 0.19
+  },
+  {
+   "rules": "first",
+   "change": "D",
+   "checks": 4,
+   "first_check_was_saved": true,
+   "ended": "PASS",
+   "failures_in_first_check": 8,
+   "failures_in_later_checks": 2,
+   "fixed": 8,
+   "dropped_after_an_answer": 2,
+   "left_for_a_person": 0,
+   "open": 0,
+   "seconds": 638,
+   "seconds_of_each_check": [
+    23,
+    17,
+    10
+   ],
+   "agent_list_price_usd": 1.14,
+   "checks_list_price_usd": 0.17
+  },
+  {
+   "rules": "first",
+   "change": "K",
+   "checks": 4,
+   "first_check_was_saved": true,
+   "ended": "FAIL",
+   "failures_in_first_check": 7,
+   "failures_in_later_checks": 1,
+   "fixed": 5,
+   "dropped_after_an_answer": 2,
+   "left_for_a_person": 0,
+   "open": 1,
+   "seconds": 276,
+   "seconds_of_each_check": [
+    31,
+    22,
+    11
+   ],
+   "agent_list_price_usd": 0.97,
+   "checks_list_price_usd": 0.17
+  },
+  {
+   "rules": "first",
+   "change": "L",
+   "checks": 4,
+   "first_check_was_saved": true,
+   "ended": "PASS",
+   "failures_in_first_check": 7,
+   "failures_in_later_checks": 0,
+   "fixed": 5,
+   "dropped_after_an_answer": 2,
+   "left_for_a_person": 0,
+   "open": 0,
+   "seconds": 461,
+   "seconds_of_each_check": [
+    32,
+    10,
+    8
+   ],
+   "agent_list_price_usd": 1.96,
+   "checks_list_price_usd": 0.11
+  },
+  {
+   "rules": "first",
+   "change": "M",
+   "checks": 3,
+   "first_check_was_saved": true,
+   "ended": "PASS",
+   "failures_in_first_check": 5,
+   "failures_in_later_checks": 1,
+   "fixed": 2,
+   "dropped_after_an_answer": 4,
+   "left_for_a_person": 0,
+   "open": 0,
+   "seconds": 312,
+   "seconds_of_each_check": [
+    34,
+    14
+   ],
+   "agent_list_price_usd": 1.29,
+   "checks_list_price_usd": 0.12
+  }
+ ]
+}

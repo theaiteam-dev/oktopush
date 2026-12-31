@@ -1,0 +1,41 @@
+# A tag such as v0.1.0 publishes that version to npm. There is no npm token:
+# npm trusts this file in this repository (trusted publishing), so renaming it
+# breaks the release. docs/releasing.md has the steps.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: ./.github/workflows/ci.yml
+
+  # Installs nothing, so no other package runs next to the right to publish.
+  publish:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write # how npm recognizes this workflow, and for the provenance
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Trusted publishing needs npm 11.5.1 or later. This version of node brings 11.21.3.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+          registry-url: https://registry.npmjs.org
+      - name: The tag has to be the version in package.json
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "The tag is $GITHUB_REF_NAME and package.json says $version" >&2
+            exit 1
+          fi
+      - run: npm publish --ignore-scripts

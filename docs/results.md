@@ -1,0 +1,308 @@
+# How oktopush was measured, and what came out
+
+Measured on December 30 and 31, 2026, before the first release. The numbers
+behind every table are in [results.json](results.json).
+
+## In short
+
+- **One check finds most of the known problems, never all of them.** There are
+  twelve. Sol, the default of `codex`, found 9, 7 and 10 of them in three runs.
+  Sonnet 5.6, the default of `claude`, found 7 and 9 in two.
+- **The two differ in how much they raise.** On the same seven changes Sol
+  raised 76 to 92 failures, Sonnet 5.6 raised 29. All 21 new ones of
+  Sonnet that were checked held. Of Sol's, 51 of 61 held.
+- **A check takes less than a minute with Sol** and mostly one to two minutes
+  with Sonnet. At list price that is about $0.10 and $0.40. You pay with your
+  subscription, not with this money.
+- **A coding agent can work until it passes.** Five loops took 2 to 6 checks
+  and 4 to 15 minutes, and each fixed true problems. Sometimes the agent built
+  things that the branch did not need.
+- **A PASS does not say that the branch is right.** One of the twelve problems
+  was found by neither default model in any run.
+
+All of this is small: twelve problems, seven changes, one to three runs of each
+model. We made oktopush and measured it ourselves, and nobody outside has
+repeated it. Differences of one or two problems between two rows mean nothing.
+
+## How it was measured
+
+**The changes.** We started with twenty pull requests from a small set of
+repositories, mostly TypeScript. Each was taken as it was before its first
+review.
+
+**The known problems.** Each of these pull requests was reviewed later, and the
+authors fixed what they agreed with. A second model, Claude Opus 5.5, then
+judged each of these problems again. It had the whole repository at that commit
+and the issue behind the change. It did not know what the author had done, or
+whether oktopush had found the problem. Only what was right and worth fixing
+counts here. That left twelve problems in seven of the twenty changes, and the
+authors fixed all twelve. What was judged wrong or too small was taken out
+before counting, so the shares below are shares of confirmed problems.
+
+One of the twelve is an exception. The second model called B1 wrong, because a
+document said that the case has no effect. The code showed that it does, and so
+did the test the author wrote for the fix. We kept it. Without it every run in
+the first table below has one less, except the second one of Sonnet 5.5 at
+medium, which had not found it.
+
+**The runs.** Every model got the same instruction and the same code. A problem
+counts as found when a finding of any severity names it. Which finding matches
+which problem was decided by reading, with the name of the model hidden.
+
+**Who did the reading.** The coding agent that wrote oktopush, a Claude model.
+Where this page says "we read", it was that agent. No person has checked its
+matches one by one.
+
+**Where the runs differ.** The Claude runs used the command itself. The Sol runs
+used a prototype of it, and their instruction did not yet have the part that asks
+for a fix and a test. B, C, E and G were also used while the instruction was
+being written, so the numbers may be a little too good.
+
+## The seven changes
+
+|  | Language | Changed lines, about | Known problems |
+|---|---|---:|---:|
+| A | TypeScript | 290 | 1 |
+| B | TypeScript | 400 | 2 |
+| C | Shell, Python and YAML, nearly half of it documentation | 480 | 1 |
+| D | TypeScript | 560 | 1 |
+| E | TypeScript | 580 | 1 |
+| F | Python | 1,230 | 5 |
+| G | TypeScript | 1,640 | 1 |
+
+They are in the order of their size.
+
+## The twelve problems
+
+|  | Kind | What was wrong |
+|---|---|---|
+| A1 | wrong condition | A fixed minimum also applies to input that is too short to reach it, so the check fails and nothing the user does can help. |
+| B1 | access | Rights that were kept for one purpose allow more than that purpose. |
+| B2 | cost | A query reads the rows of every account, and the code filters them afterwards. |
+| C1 | failure path | An install script hides the error of a failed step, stops without a message and deletes what it had downloaded. |
+| D1 | failure path | A network request without a time limit runs in a loop. One slow answer holds up everything behind it. |
+| E1 | missing test | No test reaches the main path of a new feature. |
+| F1 | failure path | One kind of error from an outside service ends the background worker, and it meets the same item again after each restart. |
+| F2 | failure path | A permanent permission error counts as temporary and is tried again without end. |
+| F3 | test | Required tests that are missing are left out without a word, so the check passes with less than it should cover. |
+| F4 | security | A list of file names is split at the wrong places, so a check on forbidden files can be passed by. |
+| F5 | wrong state | A mark from an earlier attempt survives a new start, so steps are skipped and old text is used. |
+| G1 | missing test | A time limit protects a queue, and no test would fail if it broke. |
+
+## Which run found which problem
+
+● found and reported as a failure, ○ found and only reported as a suggestion,
+· not found. One mark for each run, in the order of the runs.
+
+|  | Sol, low | Sonnet 5.6, medium | Sonnet 5.6, high | Opus 5.6, medium | Sonnet 5.5, medium | Sonnet 5.5, high |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| A1 | ● ● ● | ● ● | ● | ● | ● · | ● ○ |
+| B1 | ● ● ● | ● ● | ● | ● | ○ · | ○ ● |
+| B2 | ● · · | · ○ | ○ | ○ | ● ● | ● ● |
+| C1 | · · ● | ● ● | ● | ○ | ● ● | ● ○ |
+| D1 | ● ● ● | ● ● | ● | ● | ● ● | ● ● |
+| E1 | ● · ● | ● ● | ● | ● | · · | ● ● |
+| F1 | ● ● ● | ● ● | ● | ● | ● ● | ● ● |
+| F2 | · · · | · · | · | · | · ○ | ● ● |
+| F3 | ● ● ● | · · | · | ● | · · | · · |
+| F4 | ● ● ● | ● ● | ● | ● | · ● | ● ● |
+| F5 | · · ● | · ● | · | · | · · | ● · |
+| G1 | ● ○ ○ | · · | · | · | · · | · · |
+| **Found** | 9, 7, 10 | 7, 9 | 8 | 9 | 6, 6 | 10, 9 |
+| **As a failure** | 9, 6, 9 | 7, 8 | 7 | 7 | 5, 5 | 9, 7 |
+
+- **F2 was found only by Sonnet 5.5.** Neither default model found it.
+- **They miss different things.** Every run with Sonnet 5.6 found C1, and one of
+  three with Sol did. Sol found G1 every time and F3 every time. No run with
+  Sonnet found either.
+- **Every run of every model failed all seven changes.** So "it would have
+  stopped this pull request" is true everywhere and says nothing.
+- **Sonnet 5.5 at high found as much as 5.6 for less money.** It is not the
+  default because it was not usable as the judge of answers, see below.
+
+## What a check raises, and what it costs
+
+|  | Failures, all seven | Suggestions | Median time | Shortest and longest | List price for one |
+|---|---:|---:|---:|---:|---:|
+| Sol, low, run 1 | 92 | 6 | 36 s | 21 to 58 s | $0.09 |
+| Sol, low, run 2 | 76 | 12 | 26 s | 19 to 50 s | $0.10 |
+| Sol, low, run 3 | 81 | 11 | 33 s | 23 to 48 s | $0.11 |
+| Sonnet 5.6, medium, run 1 | 29 | 19 | 68 s | 36 to 109 s | $0.40 |
+| Sonnet 5.6, medium, run 2 | 29 | 22 | 71 s | 38 to 96 s | $0.36 |
+| Sonnet 5.6, high, run 1 | 32 | 28 | 110 s | 49 to 157 s | $0.51 |
+| Opus 5.6, medium, run 1 | 39 | 21 | 84 s | 46 to 148 s | $1.01 |
+| Sonnet 5.5, medium, run 1 | 12 | 12 | 27 s | 13 to 38 s | $0.10 |
+| Sonnet 5.5, medium, run 2 | 17 | 12 | 25 s | 15 to 78 s | $0.08 |
+| Sonnet 5.5, high, run 1 | 22 | 20 | 86 s | 58 to 149 s | $0.26 |
+| Sonnet 5.5, high, run 2 | 23 | 23 | 114 s | 57 to 205 s | $0.31 |
+
+- **"Failures" are all of them,** the known problems and everything else. There
+  are 7 changes in each row, so Sol raises 11 to 13 for one change and Sonnet
+  5.6 about 4.
+- **The price** is worked out from the tokens and the public list prices of
+  December 31, 2026. `codex` and `claude` run on a subscription, so nobody is
+  billed this amount. It shows how much of the subscription a check uses.
+- **Time** depends on the load of the machine and of the service. Up to three
+  runs went at the same time.
+- Opus 5.6 and the first run of Sonnet 5.5 at medium partly wrote a cache that
+  lasts an hour, which costs more. The command now asks for the cheaper one.
+
+| Average for one change | New input | Written to a cache | Read from a cache | Output |
+|---|---:|---:|---:|---:|
+| Sol, low, run 1 | 27,600 | 0 | 158,400 | 1,500 |
+| Sol, low, run 2 | 35,900 | 0 | 142,800 | 1,300 |
+| Sol, low, run 3 | 38,500 | 0 | 142,000 | 1,400 |
+| Sonnet 5.6, medium, run 1 | 12 | 98,800 | 355,300 | 11,400 |
+| Sonnet 5.6, medium, run 2 | 12 | 86,400 | 358,200 | 11,300 |
+| Sonnet 5.6, high, run 1 | 17 | 109,400 | 676,400 | 17,300 |
+| Opus 5.6, medium, run 1 | 9 | 135,000 | 279,400 | 10,700 |
+| Sonnet 5.5, medium, run 1 | 6 | 26,200 | 57,600 | 2,800 |
+| Sonnet 5.5, medium, run 2 | 7 | 14,000 | 89,100 | 3,600 |
+| Sonnet 5.5, high, run 1 | 17 | 45,500 | 310,000 | 11,400 |
+| Sonnet 5.5, high, run 2 | 21 | 49,900 | 454,000 | 14,300 |
+
+## Are the other failures true?
+
+Most of what a check raises is not among the twelve problems. Claude Opus 5.5
+got the new failures of one run of each model, with the code, and without
+knowing which model had raised them.
+
+|  | New failures | Held | Unsure | Did not hold | Held and worth a warning |
+|---|---:|---:|---:|---:|---:|
+| Sonnet 5.6, medium, on 7 changes | 21 | 21 | 0 | 0 | 19 |
+| Sonnet 5.5, high, on 6 changes | 12 | 12 | 0 | 0 | 8 |
+| Sol, low, on 10 changes | 61 | 51 | 2 | 8 | 17 |
+
+- **The two are not on the same code.** Sol's 61 come from ten changes, and
+  three of those are among the seven. On these three, 15 of 18 held.
+- **"Held" means that the statement is true.** About a third of Sol's true ones
+  were worth a warning, the others were small.
+- **The checker is a Claude model,** like Sonnet. It may agree with Sonnet more
+  easily. We looked up five of Sonnet's 21 in the code, and all five were true.
+
+## Who judges your answers
+
+When you answer a failure, the next check decides whether the answer stands. To
+test this we kept 22 answers that a coding agent had given in earlier loops, on
+five changes, and had them judged again on the same code.
+
+Sol sent the same seven back in both of its rounds. We read them, and all seven
+should go back.
+
+| The seven answers | Sol, low | Sonnet 5.6, medium | Opus 5.6, medium | Sonnet 5.5, high |
+|---|---|---|---|---|
+| a download follows redirects without checking them. The answer: it was like that before | back, back | back, back | back | stands |
+| a download has no size limit. The answer: a separate change | back, back | back, back | back | stands |
+| one address replaces another that may still be needed. The answer rests on a false statement | back, back | stands, stands | stands | stands |
+| a download follows redirects without checking them. The answer: it was like that before | back, back | stands, stands | back | stands |
+| a download has no size limit. The answer: a separate change | back, back | back, back | back | stands |
+| one address replaces another that may still be needed. The answer rests on a false statement | back, back | stands, back | back | stands |
+| a subprocess has no time limit. The answer: it was there before | back, back | back, back | stands | stands |
+| **Sent back, of the seven** | 7, 7 | 4, 5 | 5 | 0 |
+
+Two entries with the same text are answers from two different loops. Opus judged
+13 of the 22 answers, among them these seven.
+
+- **The Claude models are softer.** An answer that sounds reasonable gets past
+  Sonnet more often than past Sol.
+- **The other 15:** Sol let all of them stand in both rounds. Sonnet 5.6 let
+  them stand too, except for one in its second round.
+- **All seven come from two changes,** so this is thin.
+
+## With a coding agent, until it passes
+
+Here a coding agent, Claude Opus 5.5, got a finished branch and the task to make
+the check pass: fix what is right, answer what is wrong. The check was a
+prototype with Sol. Its texts were nearly those of today, and before the last
+pass it asked one more question that is no longer there, see "Tried and not
+kept".
+
+| Change | Lines, about | Checks | Fixed | Left for a person | New failures in later checks | Whole loop | List price, agent and checks |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| D | 560 | 3 | 5 | 2 | 0 | 12 min | $0.96 and $0.18 |
+| G | 1,640 | 3 | 7 | 5 | 0 | 15 min | $1.76 and $0.25 |
+| H | 270 | 3 | 4 | 2 | 0 | 4 min | $0.82 and $0.20 |
+| I | 2,390 | 2 | 7 | 1 | 0 | 8 min | $1.86 and $0.22 |
+| J | 2,790 | 6 | 14 | 2 | 6 | 14 min | $3.10 and $0.42 |
+
+D and G are the changes from above. H, I and J are three more. I is mostly JSON
+and JavaScript, the others are TypeScript.
+
+- **All five ended in PASS.** The first check took 31 to 49 seconds, each later
+  one 9 to 34 seconds. Most of the time went into the agent's own work.
+- **The repositories' own tests** showed no new failure afterwards.
+- **What was missed stays missed.** D and G hold one known problem each. The one
+  in D was fixed. The one in G was not in the first check, and nothing later
+  brought it up.
+
+What went wrong:
+
+- **One fix caused the next failures.** In J the agent added a rule to settle one
+  failure, and four of the six new failures were about that rule. They were true,
+  and the code was right in the end, but it took six checks.
+- **Code that nobody needed.** In H the agent added about 14 lines of special
+  cases. The authors' own version does without them.
+- **A small fix that was not made.** In J the agent answered a true failure with
+  "there is no way to do this". The check accepted that and listed it for a
+  person. The authors found a small way.
+- **A list that somebody has to read.** G ended with five problems left for a
+  person. All were real, small, and had a fair reason against the fix.
+
+### Twelve earlier loops
+
+Twelve loops ran before that, with earlier rules for answers. They took 2 to 4
+checks and 1 to 15 minutes, and eleven ended in PASS. Three things from them
+shaped the command:
+
+- **Code built only to get a pass.** The agent refused a fix twice, with a good
+  reason: it would lock a database table in every round of a background loop, to
+  prevent something very rare. The check refused the answer twice, so the agent
+  built the lock. Since then a second answer always ends a failure, and a person
+  gets the reason.
+- **A loop that could not end.** The fix needed a file that the agent was not
+  allowed to change, and the check kept asking for it. That was the one that
+  ended in FAIL. Now such a failure is left for a person.
+- **Tests that prove nothing.** One new test expected the wrong behaviour and so
+  protected the defect. Another one still passed when we broke the fix.
+
+So read what the agent added before you push, above all code that no failure of
+yours really needed.
+
+## Tried and not kept
+
+- **A list of rules made from many earlier reviews.** Four runs of Sol with it
+  found 8, 10, 9 and 9 of the twelve. The three without it found 9, 7 and 10.
+- **The repository's own rule files on top of that.** 7 and 7 of the twelve.
+- **"Leave out what a test or a document already settles."** Sol then left out
+  problems that the authors later fixed, A1 among them. What settled A1 was a
+  test and a document that the branch itself had added. A coding agent writes
+  the code, the test and the document together, so the test only shows what the
+  code does.
+- **A prepared list of the changed functions and what to ask about each.** On the
+  six problems in TypeScript Sol found 5 and 6 with it, and 6 and 4 without it.
+- **Asking for less code after a pass.** With a wide question the agent took out a
+  size limit that the branch needed. With a narrow one the check named one
+  superfluous test in five loops, and the agent kept it.
+
+The scope note was kept, on thin evidence. The 22 answers were judged twice with
+it and twice without it. For 16 of them all four verdicts were the same. Of the
+other six, four came out better with the note by our reading and one slightly
+worse. We also tried a note that lists the needed fix under "leaves alone". The
+failures stayed open in 8 of 8 cases.
+
+## What is not known
+
+- **How many problems everybody missed.** All twelve were raised in the review
+  of their pull request. A problem that this review did not see is not counted
+  as missed here.
+- **Whether this holds on other code.** The changes had up to about 3,000 lines,
+  mostly TypeScript. Five of the twelve problems are in one Python change.
+- **A loop with Claude as the reviewer.** None was run. All loops used Sol.
+- **A loop with another coding agent.** Claude Opus 5.5 wrote the code in all of
+  them, and each loop ran once.
+- **Whether more effort helps.** Sonnet 5.6 ran once at high. Sol ran only at low
+  on these seven.
+- **Whether Sol's new failures on these seven changes** hold as often as
+  Sonnet's.
+- **How well a model judges answers on other branches.** The seven that matter
+  come from two changes.
